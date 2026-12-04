@@ -278,3 +278,9 @@ kbd{font:600 .72rem var(--mono);background:rgba(124,58,237,.22);border:1px solid
   .progress{animation:none;display:none}
   .card:hover{transform:none}
 }
+
+/* Sister brand: urPackage keeps its own amber accent here, and only here */
+.card.urp{border-color:rgba(255,182,28,.35)}
+.card.urp .tag{color:#FFB61C}
+.card.urp:hover{border-color:#FFB61C}
+@media (min-width:820px){.card.urp{grid-column:1 / -1}}
