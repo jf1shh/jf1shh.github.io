@@ -32,6 +32,10 @@ This file is a plain summary of the public site at https://jf1shh.github.io/ for
 - AI-assisted build (directs, reviews and debugs AI-written code): Python and FastAPI, TypeScript and React, Postgres/pgvector/Docker; Rust, C++ and C# AI-assisted only.
 - Quality and process: CI and WCAG AA accessibility gates, spec-driven development, training and enablement, privacy by design.
 
+## Unreal modding (urPackage)
+
+- Since 2009 Jared has made Unreal mods under the name urPackage (YourPackage on the old Epic forums): character ports and rigs for UT2004 and UT3, and [Unrealizer](https://github.com/urpackage-org/Unrealizer), an open-source converter and viewer for classic Unreal assets. Hub: https://urpackage.github.io/. urPackage and jf1shh are the same person.
+
 ## Contact
 
 - [LinkedIn](https://www.linkedin.com/in/jaredfisher-ai/)
