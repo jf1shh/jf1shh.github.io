@@ -280,9 +280,15 @@ kbd{font:600 .72rem var(--mono);background:rgba(124,58,237,.22);border:1px solid
 }
 
 /* Sister brand: urPackage keeps its own amber accent here, and only here */
-.card.urp{border-color:rgba(255,182,28,.35)}
-.card.urp .tag{color:#FFB61C}
-.card.urp:hover{border-color:#FFB61C}
-@media (min-width:820px){.card.urp{grid-column:1 / -1}}
 /* bigger tap targets for link rows on touch screens */
 @media (pointer:coarse){footer p:not(.fine) a,.card.wide>span a{display:inline-block;padding:10px 4px}}
+/* modding section: jf1shh styling only; urPackage amber stays on urpackage.net */
+.urp-lede{max-width:760px;margin:0 0 22px}
+.urp-stats{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:820px){.urp-stats{grid-template-columns:repeat(4,1fr)}}
+.urp-stats li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.urp-stats b{display:block;font:700 1.6rem/1.1 var(--mono);color:var(--lav)}
+.urp-stats span{font-size:.85rem;opacity:.8}
+@media (min-width:820px){#modding .cards{grid-template-columns:repeat(2,1fr)}}
+.urp-foot{margin-top:18px}
+.urp-foot a{color:var(--lav)}

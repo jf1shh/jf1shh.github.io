@@ -14,7 +14,7 @@ This file is a plain summary of the public site at https://jf1shh.github.io/ for
 ## ClaimsRAG evaluation (as published on the site)
 
 - 34 golden claims questions, scored on 2026-10-21 by a local judge model, hybrid + reranking pipeline: context precision 0.825, context recall 0.983, faithfulness 0.839, reference-fact coverage 0.840. Small case counts, single runs; faithfulness moves a few points between runs. A portfolio proof of concept, not a production claim.
-- Adversarial suite (38 poisoned documents tested): with defenses off, 87.5% of the 16 known injection attacks succeed. On 12 attacks written after reading the defenses, success fell from 58% to 25%. Reduced, not solved.
+- Adversarial suite (38 poisoned documents tested): with defenses off, 87.5% of the 16 known injection attacks succeed; with defenses on, 6%. On 12 attacks written after reading the defenses, success fell from 58% to 25%. Reduced, not solved.
 
 ## Experience
 
@@ -24,6 +24,7 @@ This file is a plain summary of the public site at https://jf1shh.github.io/ for
 - March 2026: Started building with AI. First goal: make the appraisal job more accurate, then make it work for the whole team.
 - June 2026: A 48-feature RAG appraisal assistant demoed to VP and Director level (a pilot and demo, not deployed team-wide).
 - November 2026: Solo entry to the Epic AI MegaJam (JUMP CUT).
+- December 2026: Relaunched urPackage: re-released classic UT3 ports, launched urpackage.net with the Unreal Canon character index.
 
 ## Skills
 
@@ -34,7 +35,14 @@ This file is a plain summary of the public site at https://jf1shh.github.io/ for
 
 ## Unreal modding (urPackage™)
 
-- Since 2009 Jared has made Unreal mods under the name urPackage (YourPackage on the old Epic forums): character ports and rigs for UT2004 and UT3, and [Unrealizer](https://github.com/urpackage-org/Unrealizer), an open-source converter and viewer for classic Unreal assets. Hub: https://urpackage.net/. urPackage and jf1shh are the same person.
+Since 2009 Jared has made Unreal mods under the label urPackage (YourPackage on the old Epic forums). urPackage and jf1shh are the same person. Hub: https://urpackage.net/
+
+- 263 characters ported across four released UT2004 roster packs: UC2 Roster, UT3 Roster, UT (1999) Roster (150 characters) and Hebeny from Unreal Championship.
+- 43,000+ downloads across UTzone, GameBanana, ModDB, Nexus Mods and GitHub (tally of December 2026).
+- Classic UT3 character ports from 2009-2010 (Mr. Crow and Harlequin, Cathode and Divisor, UT99 Robots, Nova Terra, Jeanette), re-released on ModDB and Nexus Mods in 2026.
+- [Unrealizer](https://github.com/urpackage-org/Unrealizer): free, open-source (GPL) tool that converts, views and mixes classic Unreal assets, UE1 to UE5.
+- [Unreal Canon](https://urpackage.net/canon.html): searchable index of 228 Unreal characters, including cut and hidden ones, linked to playable ports.
+- Mod commissions: see https://urpackage.net/commissions.html or email urpackage@gmail.com.
 
 ## Contact
 
