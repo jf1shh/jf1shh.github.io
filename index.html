@@ -31,6 +31,10 @@
    "name": "Jared Fisher",
    "url": "https://jf1shh.github.io/",
    "jobTitle": "AI agent builder",
+   "alternateName": ["jf1shh", "urPackage"],
+   "memberOf": {
+    "@id": "https://urpackage.net/#org"
+   },
    "description": "17 years in auto insurance claims, 11 as a senior auto appraiser. Directs teams of AI coding agents to build claims AI, developer tools and games.",
    "address": {
     "@type": "PostalAddress",
@@ -60,6 +64,31 @@
     "https://github.com/urpackage-org",
     "https://www.moddb.com/members/urpackage"
    ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://urpackage.net/#org",
+   "name": "urPackage",
+   "alternateName": "YourPackage",
+   "url": "https://urpackage.net/",
+   "foundingDate": "2009",
+   "description": "Unreal modding label: character ports and rigs for Unreal Tournament 2004 and UT3, and the open-source Unrealizer tool.",
+   "founder": {
+    "@id": "https://jf1shh.github.io/#person"
+   },
+   "sameAs": [
+    "https://github.com/urpackage-org",
+    "https://www.moddb.com/members/urpackage"
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "Unrealizer",
+   "url": "https://github.com/urpackage-org/Unrealizer",
+   "description": "Open-source tool that converts, views and mixes classic Unreal assets, UE1 to UE5.",
+   "author": {
+    "@id": "https://jf1shh.github.io/#person"
+   }
   },
   {
    "@type": "WebSite",
@@ -127,6 +156,7 @@
     <a href="#attack">Attack lab</a>
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
+    <a href="#modding">Modding</a>
     <a href="#story">Story</a>
   </nav>
   <button class="pal-btn" id="pal-open" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" hidden><span>Jump to</span> <kbd id="pal-kbd">Ctrl K</kbd></button>
@@ -341,12 +371,44 @@
       <p>A stunt-driving game where you direct the cut: drive each stunt, or hold to cut past it. My solo entry to the 2026 Epic AI MegaJam, made in Unreal Engine 5.9 with AI agents during the Nov 11-15 window. Windows build, with a Linux bonus build.</p>
       <span><a href="https://jf1shh.itch.io/jump-cut" rel="noopener">Play</a> · <a href="https://youtu.be/0jnfxe_LziE" rel="noopener">Trailer</a> · <a href="https://jf1shh.github.io/jump-cut-jam-tools/" rel="noopener">Dev log</a> · <a href="https://jf1shh.github.io/jump-cut-jam-tools/press-kit/" rel="noopener">Press kit</a> · <a href="https://github.com/jf1shh/jump-cut-jam-tools" rel="noopener">Source</a></span>
       <p class="mini-row"><button class="btn small primary" type="button" data-mini hidden>▶ Play the 20-second mini</button></p></div>
-    <a class="card wide urp" href="https://urpackage.net/" rel="noopener">
-      <p class="tag">Unreal modding · as urPackage since 2009</p>
-      <h3>urPackage™ and Unrealizer</h3>
-      <p>My Unreal modding label. Character packs for UT2004 and UT3 (263 ported characters across four released UT2004 packs), and Unrealizer, an open-source tool that converts, views and mixes classic Unreal assets, UE1 to UE5.</p>
-      <span>urPackage Mod Hub →</span></a>
   </div>
+</section>
+
+<section id="modding" class="panel-section">
+  <div class="sec-head">
+    <p class="eyebrow urp-eye">Unreal modding · as urPackage since 2009</p>
+    <h2>urPackage™, my <span class="grad">Unreal modding label</span></h2>
+  </div>
+  <p class="urp-lede">Before AI agents, I spent years porting and rigging characters for Unreal Tournament. I still do: the packs are maintained, and Unrealizer, my open-source converter, came out of that work. Downloads and commissions live on the urPackage Mod Hub.</p>
+  <ul class="urp-stats" aria-label="urPackage at a glance">
+    <li><b>263</b><span>characters ported</span></li>
+    <li><b>4</b><span>released UT2004 roster packs</span></li>
+    <li><b>43,000+</b><span>downloads across mod sites</span></li>
+    <li><b>2009</b><span>first release</span></li>
+  </ul>
+  <div class="cards">
+    <a class="card urp" href="https://urpackage.net/" rel="noopener">
+      <p class="tag">Character packs · UT2004</p>
+      <h3>Roster packs</h3>
+      <p>UC2 Roster, UT3 Roster, UT (1999) Roster with 150 characters, and Hebeny from Unreal Championship. Rigged, skinned and playable in UT2004.</p>
+      <span>Mod Hub →</span></a>
+    <a class="card urp" href="https://github.com/urpackage-org/Unrealizer" rel="noopener">
+      <p class="tag">Open source · GPL</p>
+      <h3>Unrealizer</h3>
+      <p>A free tool that converts, views and mixes classic Unreal assets, UE1 to UE5.</p>
+      <span>Repository →</span></a>
+    <a class="card urp" href="https://urpackage.net/canon.html" rel="noopener">
+      <p class="tag">Reference</p>
+      <h3>Unreal Canon</h3>
+      <p>A searchable index of 228 Unreal characters, including cut and hidden ones, with links to playable ports and lore.</p>
+      <span>Browse the index →</span></a>
+    <a class="card urp" href="https://www.moddb.com/members/urpackage" rel="noopener">
+      <p class="tag">2009-2010 · UT3</p>
+      <h3>Classic UT3 ports</h3>
+      <p>The original urPackage releases from the Epic forums era (as YourPackage): Mr. Crow and Harlequin, Cathode and Divisor, the UT99 Robots and more, re-released in 2026.</p>
+      <span>ModDB →</span></a>
+  </div>
+  <p class="fine urp-foot">Mod commissions and support go through the <a href="https://urpackage.net/commissions.html" rel="noopener">Mod Hub</a> or urpackage@gmail.com. urPackage is made by Jared Fisher (jf1shh).</p>
 </section>
 
 <section id="story" class="panel-section">
@@ -362,6 +424,7 @@
     <li><time>Mar 2026</time><p>Start teaching myself to build with AI. First goal: make my own job more accurate. Then: make it work for the whole team.</p></li>
     <li><time>Jun 2026</time><p>A 48-feature RAG appraisal assistant demoed to VP and Director level. (A pilot and demo, not deployed team-wide.)</p></li>
     <li><time>Nov 2026</time><p>Entered the Epic AI MegaJam solo with JUMP CUT, a stunt-driving game made in Unreal Engine 5.9 with AI agents between Nov 11 and Nov 15.</p></li>
+    <li><time>Dec 2026</time><p>Brought urPackage back: re-released the classic UT3 ports, launched <a href="https://urpackage.net/" rel="noopener">urpackage.net</a> with the Unreal Canon character index.</p></li>
     <li><time>Now</time><p>ClaimsRAG and the Agentic App Harness, both public. Looking for AI product, solutions and implementation roles in insurance.</p></li>
   </ol>
 </section>

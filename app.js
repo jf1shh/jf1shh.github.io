@@ -255,6 +255,7 @@
     ['Attack lab: poisoned documents', 'Section', go('attack')],
     ['Skills', 'Section', go('skills')],
     ['Projects', 'Section', go('projects')],
+    ['Unreal modding (urPackage)', 'Section', go('modding')],
     ['Story: from the mailroom to RAG', 'Section', go('story')],
     ['Play the JUMP CUT 20-second mini', 'Action', () => playMini(palBtn)],
     ['LinkedIn', 'Link', ext('https://www.linkedin.com/in/jaredfisher-ai/')],
@@ -262,6 +263,9 @@
     ['ClaimsRAG repository', 'Link', ext('https://github.com/jf1shh/claims-rag')],
     ['Agentic App Harness showcase', 'Link', ext('https://jf1shh.github.io/agentic-app-harness/')],
     ['JUMP CUT on itch.io', 'Link', ext('https://jf1shh.itch.io/jump-cut')],
+    ['urPackage Mod Hub', 'Link', ext('https://urpackage.net/')],
+    ['Unrealizer repository', 'Link', ext('https://github.com/urpackage-org/Unrealizer')],
+    ['Unreal Canon character index', 'Link', ext('https://urpackage.net/canon.html')],
     ['X', 'Link', ext('https://x.com/JaredFishe19708')],
     ['Instagram', 'Link', ext('https://www.instagram.com/jf1shh/')],
   ];
