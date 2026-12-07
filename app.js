@@ -261,7 +261,7 @@
     ['LinkedIn', 'Link', ext('https://www.linkedin.com/in/jaredfisher-ai/')],
     ['GitHub', 'Link', ext('https://github.com/jf1shh')],
     ['ClaimsRAG repository', 'Link', ext('https://github.com/jf1shh/claims-rag')],
-    ['Agentic App Harness showcase', 'Link', ext('https://jf1shh.github.io/agentic-app-harness/')],
+    ['Agentic App Harness showcase', 'Link', ext('https://jaredfisher.dev/agentic-app-harness/')],
     ['JUMP CUT on itch.io', 'Link', ext('https://jf1shh.itch.io/jump-cut')],
     ['urPackage Mod Hub', 'Link', ext('https://urpackage.net/')],
     ['Unrealizer repository', 'Link', ext('https://github.com/urpackage-org/Unrealizer')],
