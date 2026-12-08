@@ -268,6 +268,7 @@
     ['Unreal Canon character index', 'Link', ext('https://urpackage.net/canon.html')],
     ['X', 'Link', ext('https://x.com/JaredFishe19708')],
     ['Instagram', 'Link', ext('https://www.instagram.com/jf1shh/')],
+    ['Epic Developer Community', 'Link', ext('https://dev.epicgames.com/community/profile/2zz21/jfishh')],
   ];
   let shown = [], sel = 0;
   const fuzzy = (q, s) => { s = s.toLowerCase(); let i = 0; for (const ch of q.toLowerCase()) { i = s.indexOf(ch, i); if (i < 0) return false; i++; } return true; };

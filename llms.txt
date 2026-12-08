@@ -53,3 +53,4 @@ Since 2009 Jared has made Unreal mods under the label urPackage (YourPackage on 
 - [LinkedIn](https://www.linkedin.com/in/jaredfisher-ai/)
 - [GitHub](https://github.com/jf1shh)
 - [itch.io](https://jf1shh.itch.io/)
+- [Epic Developer Community](https://dev.epicgames.com/community/profile/2zz21/jfishh)
