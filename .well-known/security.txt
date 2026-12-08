@@ -1,0 +1,4 @@
+Contact: mailto:xjaredfisher@gmail.com
+Expires: 2027-12-08T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://jaredfisher.dev/.well-known/security.txt
