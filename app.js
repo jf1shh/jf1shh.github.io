@@ -250,6 +250,7 @@
   const ext = url => () => window.open(url, '_blank', 'noopener');
   const CMD = [
     ['ClaimsRAG live replay', 'Section', go('claimsrag')],
+    ['ClaimsRAG case study', 'Page', () => { location.href = 'claimsrag/'; }],
     ['Run the ClaimsRAG replay', 'Action', () => { go('claimsrag')(); setTimeout(() => $('#run').click(), reduce ? 0 : 500); }],
     ['Evidence: does hybrid search help?', 'Section', go('evidence')],
     ['Attack lab: poisoned documents', 'Section', go('attack')],
