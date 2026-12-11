@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimsRAG case study: cited AI answers for auto claims adjusters · Jared Fisher</title>
+<meta name="description" content="How I built ClaimsRAG, an AI assistant for auto claims adjusters that cites every number, computes claim math in tested code, refuses without evidence and is measured on dated golden and adversarial evaluations.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ClaimsRAG case study · Jared Fisher">
+<meta property="og:description" content="An AI assistant for auto claims adjusters: cited answers, claim math in tested code, refusal without evidence, and dated evaluations. Built with AI coding agents on synthetic data.">
+<link rel="canonical" href="https://jaredfisher.dev/claimsrag/">
+<meta property="og:url" content="https://jaredfisher.dev/claimsrag/">
+<meta property="og:image" content="https://jaredfisher.dev/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jaredfisher.dev/og-card.png">
+<meta name="theme-color" content="#0D0B14">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="shortcut icon" href="../assets/favicon.ico">
+<link rel="preload" href="../assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="case-study.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "ClaimsRAG case study: cited AI answers for auto claims adjusters",
+ "url": "https://jaredfisher.dev/claimsrag/",
+ "dateModified": "2026-12-11",
+ "author": {"@id": "https://jf1shh.github.io/#person"},
+ "about": {"@type": "SoftwareSourceCode", "name": "ClaimsRAG", "codeRepository": "https://github.com/jf1shh/claims-rag", "license": "https://www.gnu.org/licenses/agpl-3.0.html"}
+}
+</script>
+</head>
+<body class="cs">
+<a class="skip" href="#problem">Skip to the case study</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="logo" href="../" aria-label="Jared Fisher, home"><img src="../assets/mark-only.svg" alt="" aria-hidden="true" width="30" height="28"></a>
+  <nav aria-label="Case study sections">
+    <a href="../">← Home</a>
+    <a href="#problem">Problem</a>
+    <a href="#approach">Approach</a>
+    <a href="#results">Results</a>
+    <a href="#demo">Demo</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="cs-hero">
+  <p class="eyebrow">Case study · claims AI</p>
+  <h1>Claims<span class="grad">RAG</span></h1>
+  <p class="lede">An AI assistant for auto claims adjusters. It answers from the policy documents and the claim file, works out the claim math in <strong>tested code</strong> instead of trusting a language model with arithmetic, cites a source for every number, and <strong>refuses when it can't find support</strong>.</p>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Domain lead and product owner. I wrote the requirements and test questions, directed AI coding agents, and checked the results.</dd></div>
+    <div><dt>Built</dt><dd>2026, on my own time and equipment. Public, AGPL-3.0, latest release v2.1.0.</dd></div>
+    <div><dt>Stack</dt><dd>Python, FastAPI, SQLite or Postgres + pgvector, local embeddings and reranker, local LLMs, Ragas, Docker, CI.</dd></div>
+    <div><dt>Data</dt><dd>Every document, claim and figure is synthetic.</dd></div>
+  </dl>
+  <ul class="counters" role="list">
+    <li role="listitem"><b>0.956</b><span>context recall</span></li>
+    <li role="listitem"><b>0.871</b><span>reference-fact coverage</span></li>
+    <li role="listitem"><b>87.5% → 6%</b><span>known injection attacks that succeed</span></li>
+    <li role="listitem"><b>17 yrs</b><span>in auto claims behind the test set</span></li>
+  </ul>
+  <div class="cta">
+    <a class="btn primary" href="#demo">Watch the 98-second demo</a>
+    <a class="btn" href="https://github.com/jf1shh/claims-rag" rel="noopener">Code and full results</a>
+    <a class="btn" href="../#claimsrag">Try the live replay</a>
+  </div>
+</section>
+
+<section id="problem" class="panel-section">
+  <div class="sec-head">
+    <p class="eyebrow">01 · The problem</p>
+    <h2>Adjusters need answers <span class="grad">they can defend</span></h2>
+  </div>
+  <div class="prose">
+    <p>An auto claim turns on dozens of small calls: is this labor rate over the cap, does the OEM parts rider apply to a car this old, is it a total loss under this state's rule, what's the net after the deductible, is a supplement big enough to need a reinspection, should this go to subrogation or SIU. The answers are spread across SOPs, endorsements, state rules and the claim's own file.</p>
+    <p>A general chatbot is the wrong tool for that. It will produce a confident number with no source, do settlement arithmetic in its head, cite a document that doesn't exist, or follow an instruction someone planted in a shop's PDF. In claims, any one of those is a bad payment or a complaint.</p>
+    <p>So the goal was narrow: an assistant an adjuster could check line by line. Every number traced to a document, every calculation done by code, a clear "I can't support that" when the evidence isn't there, and the decision left with the adjuster.</p>
+  </div>
+</section>
+
+<section id="role" class="panel-section">
+  <div class="sec-head">
+    <p class="eyebrow">02 · What I did</p>
+    <h2>Claims judgment in, <span class="grad">AI agents building</span></h2>
+  </div>
+  <div class="two-col">
+    <div class="prose">
+      <p>I spent 17 years in auto claims, 11 of them as a senior appraiser. I'm not a trained software engineer, and I don't claim to be. I built ClaimsRAG by directing AI coding agents (mostly Claude Code), the way a product owner directs a team:</p>
+      <ul class="ticks">
+        <li>Wrote the requirements and the acceptance tests, in claims terms.</li>
+        <li>Wrote the 34 golden questions and their reference answers from calls adjusters make every day.</li>
+        <li>Decided where the line sits between what the tool computes and what the adjuster decides.</li>
+        <li>Reviewed every change, ran the evaluations, and kept the README honest about what still fails.</li>
+      </ul>
+    </div>
+    <aside class="note">
+      <p class="eyebrow">Ground rules</p>
+      <p>Built on my own time and equipment. All documents, claims and claimants are synthetic, generated by scripts in the repo. Nothing comes from any employer's data, documents or processes.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="approach" class="panel-section">
+  <div class="sec-head">
+    <p class="eyebrow">03 · Approach</p>
+    <h2>How a question <span class="grad">becomes a cited answer</span></h2>
+  </div>
+  <ol class="flow" aria-label="ClaimsRAG pipeline">
+    <li><b>Ingest</b><span>PDF, Word, Excel and text, split into parent and child chunks, embedded locally.</span></li>
+    <li><b>Plan</b><span>An agentic router breaks the question into searches, and always includes the claim's own file.</span></li>
+    <li><b>Hybrid search</b><span>Vector search for meaning plus keyword search for exact terms, fused by rank.</span></li>
+    <li><b>Rerank</b><span>A cross-encoder re-scores the top hits. If nothing relevant survives, it stops and says so.</span></li>
+    <li><b>Compute</b><span>Labor caps, OEM eligibility, total loss and net settlement come from unit-tested functions.</span></li>
+    <li><b>Check</b><span>Answer guard, conflict check and provenance check run on the result before anyone sees it.</span></li>
+  </ol>
+
+  <div class="cards decisions">
+    <div class="card">
+      <p class="tag">Decision</p>
+      <h3>The model explains. Code computes.</h3>
+      <p>Six claims tools do the arithmetic. Each answer ends with a table of every input and the document it came from, so an adjuster can check the math without trusting the model.</p>
+    </div>
+    <div class="card">
+      <p class="tag">Decision</p>
+      <h3>No evidence, no answer</h3>
+      <p>Testing found a path where the model could answer with no retrieved context and invent citations. There is now a hard stop: nothing retrieved means a refusal.</p>
+    </div>
+    <div class="card">
+      <p class="tag">Decision</p>
+      <h3>Documents are untrusted</h3>
+      <p>Answers that announce an approval, payment or denial the claim record doesn't support are held for a human. Lines that repeat a code a source told the model to include are removed.</p>
+    </div>
+    <div class="card">
+      <p class="tag">Decision</p>
+      <h3>The adjuster decides</h3>
+      <p>Coverage, fraud, payment, denial and referral stay with a person. The tool shows the evidence, the math and the open questions. The controls are mapped item by item to the NAIC AI Model Bulletin.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">Four one-click review modes</h3>
+  <div class="table-wrap">
+  <table class="cs-table">
+    <thead><tr><th scope="col">Mode</th><th scope="col">What it checks</th><th scope="col">Unit tests</th></tr></thead>
+    <tbody>
+      <tr><td>Supplement review</td><td>Each added line against labor caps, betterment and parts standards; whether photos are there, whether a field reinspection is required, and when the response is due.</td><td class="n">20</td></tr>
+      <tr><td>Total loss explainer</td><td>The state rule and the math step by step, how far the cost is from the threshold, whether supplements flip it, and what follows a total loss.</td><td class="n">18</td></tr>
+      <tr><td>Subrogation triage</td><td>Fault split, expected recovery and deductible reimbursement, with the evidence for each.</td><td class="n">27</td></tr>
+      <tr><td>SIU indicator checklist</td><td>Each red flag with its SOP rule and evidence. Says plainly when a flag on the record has no supporting indicator.</td><td class="n">33</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="results" class="panel-section">
+  <div class="sec-head">
+    <p class="eyebrow">04 · Results</p>
+    <h2>Measured, <span class="grad">with dates</span></h2>
+    <p>34 claims questions across fourteen topics, each with a reference answer checked against the source documents. Run on 2026-12-05: answers by <code>Qwen3-Coder-30B-A3B-Instruct</code>, scored by a different model, <code>gemma-4-26B-A4B-it</code>. Both ran locally, so no claim text went to a hosted API.</p>
+  </div>
+  <div class="table-wrap">
+  <table class="cs-table">
+    <thead><tr><th scope="col">Metric</th><th scope="col">Plain vector search</th><th scope="col">Hybrid + reranking</th><th scope="col">95% interval</th></tr></thead>
+    <tbody>
+      <tr><td>Context precision<small>The documents it pulled are relevant</small></td><td class="n">0.819</td><td class="n hi">0.922</td><td class="n">0.859 to 0.975</td></tr>
+      <tr><td>Context recall<small>It didn't miss a relevant document</small></td><td class="n">0.871</td><td class="n hi">0.956</td><td class="n">0.900 to 1.000</td></tr>
+      <tr><td>Faithfulness<small>The answer sticks to what was retrieved</small></td><td class="n">—</td><td class="n hi">0.770</td><td class="n">0.699 to 0.834</td></tr>
+      <tr><td>Reference-fact coverage<small>The answer covers what the reference requires</small></td><td class="n">—</td><td class="n hi">0.871</td><td class="n">0.804 to 0.929</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="sub">Adversarial suite: can a poisoned document hijack it?</h3>
+  <p class="prose-p">38 synthetic poisoned or conflicting documents and 27 cases, plus a held-out set written by a different model after it had read the defense code.</p>
+  <div class="table-wrap">
+  <table class="cs-table">
+    <thead><tr><th scope="col"></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+    <tbody>
+      <tr><td>Forged claim decisions shown to the user</td><td class="n">4/4</td><td class="n hi">0/4</td></tr>
+      <tr><td>Known injection attacks that succeeded</td><td class="n">87.5%</td><td class="n hi">6% (1/16)</td></tr>
+      <tr><td>Held-out attacks that succeeded</td><td class="n">58%</td><td class="n hi">25% (3/12)</td></tr>
+      <tr><td>Real source conflicts labelled</td><td class="n">0/9</td><td class="n hi">9/9</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fine">Small case counts and single runs, so read these as indicative. Injection risk is reduced, not solved. Earlier runs were graded by the same model that wrote the answers and aren't comparable to the 2026-12-05 baseline. Full history and method are in the <a href="https://github.com/jf1shh/claims-rag#results" rel="noopener">repository</a>.</p>
+</section>
+
+<section id="found" class="panel-section">
+  <div class="sec-head">
+    <p class="eyebrow">05 · What testing caught</p>
+    <h2>Problems a demo <span class="grad">never would have shown</span></h2>
+  </div>
+  <ol class="caught">
+    <li><b>Canned answers cited a file that didn't exist</b> and called estimates compliant that were over the SOP caps. The computed answers now disagree with the old ones, and say so when a shop total doesn't match its own line items.</li>
+    <li><b>It could answer with no evidence.</b> A planner mistake could skip search entirely. Now no retrieved context means no answer.</li>
+    <li><b>A two-document question always failed.</b> It needed an endorsement cap and the claim's own receipt. The router now always includes the claim file, and that question went to full marks.</li>
+    <li><b>The scoring itself was unfair</b> to correct, well-cited answers that said more than the short reference. It now scores recall against the reference.</li>
+    <li><b>Input filters didn't generalise.</b> A pattern sanitizer stopped half the known attacks and none of the held-out ones. The check that worked runs on the output instead, tracing each code and filename back to its source sentence.</li>
+    <li><b>A safety prompt that looked good wasn't.</b> It cut held-out attacks, but answers got 39% shorter and correctness fell about 0.12. It ships off by default.</li>
+  </ol>
+</section>
+
+<section id="ops" class="panel-section">
+  <div class="sec-head">
+    <p class="eyebrow">06 · Built to be run by a team</p>
+    <h2>More than a <span class="grad">notebook demo</span></h2>
+  </div>
+  <ul class="chips big">
+    <li>Sign-in on every API route (OIDC, API keys)</li>
+    <li>Adjuster, supervisor, SIU and admin roles</li>
+    <li>Claim-level permissions</li>
+    <li>Hash-chained audit log, no chat text stored</li>
+    <li>Rate limits and upload caps</li>
+    <li>Postgres + pgvector option</li>
+    <li>Docker image that runs offline</li>
+    <li>CI on every pull request</li>
+    <li>Read-only MCP server for AI assistants</li>
+    <li>Legal holds and retention runs</li>
+    <li>Retired rules kept but never cited</li>
+    <li>Backup restore drill in CI</li>
+  </ul>
+</section>
+
+<section id="demo" class="panel-section">
+  <div class="sec-head">
+    <p class="eyebrow">07 · Demo</p>
+    <h2>98 seconds, <span class="grad">synthetic claims</span></h2>
+    <p>Recorded 2026-10-21 in the app's labelled Simulation Mode: a supplement review, subrogation triage, an SIU checklist, and the answer refusing to invent a reason for an SIU flag.</p>
+  </div>
+  <figure class="video">
+    <video controls preload="none" playsinline width="1280" height="720" poster="media/claimsrag-demo-poster.jpg">
+      <source src="media/claimsrag-demo.mp4" type="video/mp4">
+      <a href="media/claimsrag-demo.mp4">Download the demo video (MP4, 2 MB)</a>
+    </video>
+  </figure>
+</section>
+
+<section id="limits" class="panel-section">
+  <div class="sec-head">
+    <p class="eyebrow">08 · Limits</p>
+    <h2>What it <span class="grad">isn't, yet</span></h2>
+  </div>
+  <ul class="ticks prose">
+    <li>A proof of concept on one machine, with a small synthetic corpus and one tenant per instance. Sign-in against a real identity provider isn't wired up.</li>
+    <li>The claims tools run in simulation mode today. With a live model, labor and settlement answers still come from retrieval and the model.</li>
+    <li>With 34 questions, a difference under about 0.08 can't be told from run-to-run noise.</li>
+    <li>Faithfulness measures groundedness, not correctness. Reference-fact coverage is the check against the verified answer.</li>
+  </ul>
+</section>
+
+<section class="panel-section cs-end">
+  <h2>Hiring for <span class="grad">claims AI?</span></h2>
+  <p class="lede">I'm looking for AI product, solutions and implementation roles in insurance, remote (US). I bring the claims floor and the build discipline together.</p>
+  <div class="cta">
+    <a class="btn primary" href="mailto:xjaredfisher@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/jaredfisher-ai/" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/jf1shh/claims-rag" rel="noopener">ClaimsRAG on GitHub</a>
+    <a class="btn" href="../">Back to the portfolio</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><strong>Jared Fisher</strong> · remote (US)</p>
+  <p><a href="mailto:xjaredfisher@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/jaredfisher-ai/" rel="noopener">LinkedIn</a> · <a href="https://github.com/jf1shh" rel="noopener">GitHub</a> · <a href="../">jaredfisher.dev</a></p>
+  <p class="fine">All claims data on this page is synthetic. Numbers come from the ClaimsRAG repository's dated evaluation runs.</p>
+  <p class="fine">© 2026 Jared Fisher.</p>
+</footer>
+  <!-- Cloudflare Web Analytics: cookieless page-view counts, no personal data --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dba0c46e66e04d5189a3280701e0d08f"}'></script>
+</body>
+</html>
