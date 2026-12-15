@@ -28,7 +28,7 @@
  "@graph": [
   {
    "@type": "Person",
-   "@id": "https://jf1shh.github.io/#person",
+   "@id": "https://jaredfisher.dev/#person",
    "name": "Jared Fisher",
    "url": "https://jaredfisher.dev/",
    "image": "https://jaredfisher.dev/assets/jared-fisher-headshot.jpg",
@@ -71,7 +71,7 @@
    "foundingDate": "2009",
    "description": "Unreal modding label: character ports and rigs for Unreal Tournament 2004 and UT3, and the open-source Unrealizer tool.",
    "founder": {
-    "@id": "https://jf1shh.github.io/#person"
+    "@id": "https://jaredfisher.dev/#person"
    },
    "sameAs": [
     "https://github.com/urpackage-org",
@@ -84,16 +84,16 @@
    "url": "https://github.com/urpackage-org/Unrealizer",
    "description": "Open-source tool that converts, views and mixes classic Unreal assets, UE1 to UE5.",
    "author": {
-    "@id": "https://jf1shh.github.io/#person"
+    "@id": "https://jaredfisher.dev/#person"
    }
   },
   {
    "@type": "WebSite",
-   "@id": "https://jf1shh.github.io/#site",
+   "@id": "https://jaredfisher.dev/#site",
    "url": "https://jaredfisher.dev/",
    "name": "Jared Fisher, AI agent builder",
    "author": {
-    "@id": "https://jf1shh.github.io/#person"
+    "@id": "https://jaredfisher.dev/#person"
    }
   },
   {
@@ -102,7 +102,7 @@
    "url": "https://github.com/jf1shh/claims-rag",
    "description": "AI assistant for auto claims adjusters: hybrid retrieval with reranking, claims math in tested tools, refuses without evidence, dated golden and adversarial evaluations. Runs locally on synthetic data.",
    "author": {
-    "@id": "https://jf1shh.github.io/#person"
+    "@id": "https://jaredfisher.dev/#person"
    }
   },
   {
@@ -111,7 +111,7 @@
    "url": "https://jaredfisher.dev/agentic-app-harness/",
    "description": "Spec-driven framework for AI-assisted app development with six deployed demos, Zod contracts, BDD tests and accessibility gates in CI.",
    "author": {
-    "@id": "https://jf1shh.github.io/#person"
+    "@id": "https://jaredfisher.dev/#person"
    }
   },
   {
@@ -120,19 +120,19 @@
    "url": "https://jf1shh.itch.io/jump-cut",
    "description": "Stunt-driving game, solo entry to the 2026 Epic AI MegaJam, made in Unreal Engine 5.9 with AI agents during the Nov 11-15 window.",
    "author": {
-    "@id": "https://jf1shh.github.io/#person"
+    "@id": "https://jaredfisher.dev/#person"
    }
   },
   {
    "@type": "VideoGame",
    "name": "Jefferson's Adventures",
    "url": "https://jaredfisher.dev/jefferson-adventures-play/",
-   "description": "A cozy browser platformer starring an orange tabby. 18 short adventures across three chapters plus two seasonal stages, in six languages, in one HTML file with no ads or tracking.",
+   "description": "A cozy browser platformer starring an orange tabby. 18 short adventures across three chapters plus three seasonal stages (Spooky Season, Feast Day, and Cozy Holidays), in six languages, in one HTML file with no ads or tracking.",
    "sameAs": [
     "https://jf1shh.itch.io/jefferson-adventures"
    ],
    "author": {
-    "@id": "https://jf1shh.github.io/#person"
+    "@id": "https://jaredfisher.dev/#person"
    }
   }
  ]
@@ -284,19 +284,19 @@
   <div class="sec-head">
     <p class="eyebrow">Measured, with dates</p>
     <h2>Does hybrid search <span class="grad">actually help?</span></h2>
-    <p>34 claims questions, scored on 2026-10-21 by a local judge model. Flip between plain vector search and the full pipeline.</p>
+    <p>34 claims questions, scored on 2026-12-05 by a separate local judge model (gemma-4-26B-A4B-it judging Qwen3-Coder-30B-A3B-Instruct). Flip between plain vector search and the full pipeline.</p>
   </div>
   <div class="toggle" role="group" aria-label="Retrieval method">
     <button class="tg" data-m="plain" aria-pressed="false">Plain vector search</button>
     <button class="tg active" data-m="hybrid" aria-pressed="true">Hybrid + reranking</button>
   </div>
   <div class="bars" id="bars">
-    <div class="bar-row" data-plain="0.764" data-hybrid="0.825"><div class="top"><span>Context precision<br><small>The documents it pulled are relevant</small></span><b>0.825</b></div><div class="track"><div class="fill" style="width:82.5%"></div></div></div>
-    <div class="bar-row" data-plain="0.934" data-hybrid="0.983"><div class="top"><span>Context recall<br><small>It didn&#x27;t miss a relevant document</small></span><b>0.983</b></div><div class="track"><div class="fill" style="width:98.3%"></div></div></div>
-    <div class="bar-row" data-plain="" data-hybrid="0.839"><div class="top"><span>Faithfulness<br><small>The answer sticks to what was retrieved</small></span><b>0.839</b></div><div class="track"><div class="fill" style="width:83.9%"></div></div></div>
-    <div class="bar-row" data-plain="" data-hybrid="0.84"><div class="top"><span>Reference-fact coverage<br><small>The answer covers what the reference requires</small></span><b>0.840</b></div><div class="track"><div class="fill" style="width:84.0%"></div></div></div>
+    <div class="bar-row" data-plain="0.819" data-hybrid="0.922"><div class="top"><span>Context precision<br><small>The documents it pulled are relevant</small></span><b>0.922</b></div><div class="track"><div class="fill" style="width:92.2%"></div></div></div>
+    <div class="bar-row" data-plain="0.871" data-hybrid="0.956"><div class="top"><span>Context recall<br><small>It didn&#x27;t miss a relevant document</small></span><b>0.956</b></div><div class="track"><div class="fill" style="width:95.6%"></div></div></div>
+    <div class="bar-row" data-plain="" data-hybrid="0.770"><div class="top"><span>Faithfulness<br><small>The answer sticks to what was retrieved</small></span><b>0.770</b></div><div class="track"><div class="fill" style="width:77.0%"></div></div></div>
+    <div class="bar-row" data-plain="" data-hybrid="0.871"><div class="top"><span>Reference-fact coverage<br><small>The answer covers what the reference requires</small></span><b>0.871</b></div><div class="track"><div class="fill" style="width:87.1%"></div></div></div>
   </div>
-  <p class="fine">Faithfulness and coverage were scored only for the hybrid pipeline. Faithfulness moves a few points between runs, so read it as a range. Case counts are small and each result is a single run. This is a portfolio proof of concept.</p>
+  <p class="fine">Faithfulness and coverage were scored only for the hybrid pipeline (faithfulness 33/34 due to one judge failure; all other metrics 34/34). This is the first run with a separate judge and is not comparable to earlier self-graded runs. Case counts are small and each result is a single run. This is a portfolio proof of concept.</p>
 </section>
 
 <section id="attack" class="panel-section">
@@ -435,7 +435,7 @@
   <p><strong>Jared Fisher</strong> · remote (US)</p>
   <p><a href="mailto:xjaredfisher@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/jaredfisher-ai/" rel="noopener">LinkedIn</a> · <a href="https://github.com/jf1shh" rel="noopener">GitHub</a> · <a href="https://www.youtube.com/@JaredFisherBuilds" rel="noopener">YouTube</a> · <a href="https://x.com/JaredFishe19708" rel="noopener">X</a> · <a href="https://www.instagram.com/jf1shh/" rel="noopener">Instagram</a> · <a href="https://jf1shh.itch.io/" rel="noopener">itch.io</a> · <a href="https://dev.epicgames.com/community/profile/2zz21/jfishh" rel="noopener">Epic Dev</a></p>
   <p class="fine">All claims data on this site is synthetic. The ClaimsRAG replay is scripted from real behavior and evaluation results. Psst: press Ctrl K, or try the Konami code.</p>
-  <p class="fine">© 2026 Jared Fisher. urPackage™ is a trademark of Jared Fisher. Unreal and Unreal Engine are trademarks of Epic Games, Inc.; this site is not affiliated with or endorsed by Epic Games.</p>
+  <p class="fine">© 2026 Jared Fisher. urPackage™ and the “up” badge are trademarks of Jared Fisher. Unreal and Unreal Engine are trademarks of Epic Games, Inc.; this site is not affiliated with or endorsed by Epic Games.</p>
 </footer>
 
 <dialog class="pal" id="pal" aria-label="Jump to a section or link">
