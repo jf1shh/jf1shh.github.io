@@ -1,6 +1,6 @@
 # Jared Fisher
 
-> AI agent builder, remote (US). 17 years in auto insurance claims, 11 as a senior auto appraiser. Directs teams of AI coding agents (primarily Claude Code) to build claims AI, developer tools and games, starting March 2026. No formal engineering background; does not claim unaided proficiency in any programming language. Looking for AI product, solutions and implementation roles in insurance.
+> Insurance AI product and solutions builder, remote (US). 17 years in auto insurance claims, 11 as a senior auto appraiser. Since March 2026 builds evaluated claims AI: writes the specs, contracts and evaluation suites, directs AI coding agents (primarily Claude Code) to implement, and verifies the results with automated tests and adversarial checks. The code is AI-written; does not claim unaided proficiency in any programming language. Looking for AI product, solutions and implementation roles in insurance and claims.
 
 This file is a plain summary of the public site at https://jaredfisher.dev/ for AI tools and search. Everything here is also visible on the site. All claims data shown on the site is synthetic.
 
