@@ -21,6 +21,7 @@
     vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: 1 + Math.random() * 1.6 });
   function draw() {
     cx.clearRect(0, 0, W, H);
+    const day = document.documentElement.dataset.theme === 'light';
     for (const p of nodes) {
       if (!reduce) {
         p.x += p.vx; p.y += p.vy;
@@ -35,22 +36,23 @@
       for (let j = i + 1; j < nodes.length; j++) {
         const b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d < 130) {
-          cx.strokeStyle = `rgba(167,139,250,${(1 - d / 130) * .35})`;
+          cx.strokeStyle = day ? `rgba(124,58,237,${(1 - d / 130) * .22})` : `rgba(167,139,250,${(1 - d / 130) * .35})`;
           cx.lineWidth = .8; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
         }
       }
       const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
       if (md < 170) {
-        cx.strokeStyle = `rgba(196,181,253,${(1 - md / 170) * .6})`;
+        cx.strokeStyle = day ? `rgba(109,40,217,${(1 - md / 170) * .45})` : `rgba(196,181,253,${(1 - md / 170) * .6})`;
         cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(mouse.x, mouse.y); cx.stroke();
       }
-      cx.fillStyle = md < 170 ? '#C4B5FD' : 'rgba(124,58,237,.9)';
+      cx.fillStyle = md < 170 ? (day ? '#6D28D9' : '#C4B5FD') : (day ? 'rgba(124,58,237,.55)' : 'rgba(124,58,237,.9)');
       cx.beginPath(); cx.arc(a.x, a.y, a.r, 0, 6.283); cx.fill();
     }
     if (!reduce && !document.hidden) requestAnimationFrame(draw);
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !reduce) requestAnimationFrame(draw); });
   addEventListener('resize', () => { resize(); if (reduce) draw(); });
+  addEventListener('themechange', () => { if (reduce) draw(); });
   addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
   addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
   addEventListener('pointerdown', e => {
