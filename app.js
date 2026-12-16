@@ -274,7 +274,7 @@
     ['urPackage Mod Hub', 'Link', ext('https://urpackage.net/')],
     ['Unrealizer repository', 'Link', ext('https://github.com/urpackage-org/Unrealizer')],
     ['Unreal Canon character index', 'Link', ext('https://urpackage.net/canon.html')],
-    ['X', 'Link', ext('https://x.com/JaredFishe19708')],
+    ['X', 'Link', ext('https://x.com/JaredFisherAI')],
     ['Instagram', 'Link', ext('https://www.instagram.com/jf1shh/')],
     ['Epic Developer Community', 'Link', ext('https://dev.epicgames.com/community/profile/2zz21/jfishh')],
   ];
