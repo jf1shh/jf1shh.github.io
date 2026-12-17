@@ -40,10 +40,10 @@ This file is a plain summary of the public site at https://jaredfisher.dev/ for 
 Since 2009 Jared has made Unreal mods under the label urPackage (YourPackage on the old Epic forums). urPackage and jf1shh are the same person. Hub: https://urpackage.net/
 
 - 263 characters ported across four released UT2004 roster packs: UC2 Roster, UT3 Roster, UT (1999) Roster (150 characters) and Hebeny from Unreal Championship.
-- 43,000+ downloads across UTzone, GameBanana, ModDB, Nexus Mods and GitHub (tally of December 2026).
+- 40,000+ downloads across UTzone, GameBanana, ModDB, Nexus Mods, GitHub and urpackage.net (live tally: https://urpackage.net/data/downloads.json).
 - Classic UT3 character ports from 2009-2010 (Mr. Crow and Harlequin, Cathode and Divisor, UT99 Robots, Nova Terra, Jeanette), re-released on ModDB and Nexus Mods in 2026.
 - [Unrealizer](https://github.com/urpackage-org/Unrealizer): free, open-source (GPL) tool that converts, views and mixes classic Unreal assets, UE1 to UE5.
-- [Unreal Canon](https://urpackage.net/canon.html): searchable index of 228 Unreal characters, including cut and hidden ones, linked to playable ports.
+- [Unreal Canon](https://urpackage.net/canon.html): searchable index of 304 Unreal characters, including cut and hidden ones, linked to playable ports.
 - Mod commissions: see https://urpackage.net/commissions.html or email urpackage@gmail.com.
 
 ## Contact

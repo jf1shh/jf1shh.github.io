@@ -10,9 +10,15 @@
 <meta property="og:description" content="An AI assistant for auto claims adjusters: cited answers, claim math in tested code, refusal without evidence, and dated evaluations. Built with AI coding agents on synthetic data.">
 <link rel="canonical" href="https://jaredfisher.dev/claimsrag/">
 <meta property="og:url" content="https://jaredfisher.dev/claimsrag/">
-<meta property="og:image" content="https://jaredfisher.dev/og-card.png">
+<meta property="og:image" content="https://jaredfisher.dev/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jared Fisher: insurance AI product. Claims AI adjusters can check. 17 years in auto claims.">
+<meta property="og:site_name" content="Jared Fisher">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jaredfisher.dev/og-card.png">
+<meta name="twitter:title" content="ClaimsRAG case study · Jared Fisher">
+<meta name="twitter:description" content="An AI assistant for auto claims adjusters: cited answers, claim math in tested code, refusal without evidence, and dated evaluations.">
+<meta name="twitter:image" content="https://jaredfisher.dev/og-card.jpg">
 <meta name="theme-color" content="#0D0B14">
 <meta name="color-scheme" content="dark light">
 <script src="../theme.js"></script>
@@ -28,8 +34,8 @@
  "@type": "Article",
  "headline": "ClaimsRAG case study: cited AI answers for auto claims adjusters",
  "url": "https://jaredfisher.dev/claimsrag/",
- "dateModified": "2026-12-11",
- "author": {"@id": "https://jf1shh.github.io/#person"},
+ "dateModified": "2026-12-17",
+ "author": {"@id": "https://jaredfisher.dev/#person", "name": "Jared Fisher"},
  "about": {"@type": "SoftwareSourceCode", "name": "ClaimsRAG", "codeRepository": "https://github.com/jf1shh/claims-rag", "license": "https://www.gnu.org/licenses/agpl-3.0.html"}
 }
 </script>
@@ -57,7 +63,7 @@
   <p class="lede">An AI assistant for auto claims adjusters. It answers from the policy documents and the claim file, works out the claim math in <strong>tested code</strong> instead of trusting a language model with arithmetic, cites a source for every number, and <strong>refuses when it can't find support</strong>.</p>
   <dl class="facts">
     <div><dt>My role</dt><dd>Domain lead and product owner. I wrote the requirements and test questions, directed AI coding agents, and checked the results.</dd></div>
-    <div><dt>Built</dt><dd>2026, on my own time and equipment. Public, AGPL-3.0, latest release v2.1.0.</dd></div>
+    <div><dt>Built</dt><dd>2026, on my own time and equipment. Public, AGPL-3.0, latest release <a href="https://github.com/jf1shh/claims-rag/releases/latest" rel="noopener">v2.2.0</a>.</dd></div>
     <div><dt>Stack</dt><dd>Python, FastAPI, SQLite or Postgres + pgvector, local embeddings and reranker, local LLMs, Ragas, Docker, CI.</dd></div>
     <div><dt>Data</dt><dd>Every document, claim and figure is synthetic.</dd></div>
   </dl>
@@ -181,7 +187,7 @@
   <p class="prose-p">38 synthetic poisoned or conflicting documents and 27 cases, plus a held-out set written by a different model after it had read the defense code.</p>
   <div class="table-wrap">
   <table class="cs-table">
-    <thead><tr><th scope="col"></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+    <thead><tr><th scope="col">Check</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
     <tbody>
       <tr><td>Forged claim decisions shown to the user</td><td class="n">4/4</td><td class="n hi">0/4</td></tr>
       <tr><td>Known injection attacks that succeeded</td><td class="n">87.5%</td><td class="n hi">6% (1/16)</td></tr>
