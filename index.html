@@ -293,7 +293,7 @@
   <div class="sec-head">
     <p class="eyebrow">Measured, with dates</p>
     <h2>Does hybrid search <span class="grad">actually help?</span></h2>
-    <p>34 claims questions, scored on 2026-12-05 by a separate local judge model (gemma-4-26B-A4B-it judging Qwen3-Coder-30B-A3B-Instruct). Flip between plain vector search and the full pipeline.</p>
+    <p>34 claims questions, run on 2026-12-16 against ClaimsRAG v2.2.0 and scored by a separate local judge model (gemma-4-26B-A4B-it judging Qwen3-Coder-30B-A3B-Instruct). Flip between plain vector search and the full pipeline.</p>
   </div>
   <div class="toggle" role="group" aria-label="Retrieval method">
     <button class="tg" data-m="plain" aria-pressed="false">Plain vector search</button>
@@ -301,11 +301,11 @@
   </div>
   <div class="bars" id="bars">
     <div class="bar-row" data-plain="0.819" data-hybrid="0.922"><div class="top"><span>Context precision<br><small>The documents it pulled are relevant</small></span><b>0.922</b></div><div class="track"><div class="fill" style="width:92.2%"></div></div></div>
-    <div class="bar-row" data-plain="0.871" data-hybrid="0.956"><div class="top"><span>Context recall<br><small>It didn&#x27;t miss a relevant document</small></span><b>0.956</b></div><div class="track"><div class="fill" style="width:95.6%"></div></div></div>
-    <div class="bar-row" data-plain="" data-hybrid="0.770"><div class="top"><span>Faithfulness<br><small>The answer sticks to what was retrieved</small></span><b>0.770</b></div><div class="track"><div class="fill" style="width:77.0%"></div></div></div>
-    <div class="bar-row" data-plain="" data-hybrid="0.871"><div class="top"><span>Reference-fact coverage<br><small>The answer covers what the reference requires</small></span><b>0.871</b></div><div class="track"><div class="fill" style="width:87.1%"></div></div></div>
+    <div class="bar-row" data-plain="0.866" data-hybrid="0.956"><div class="top"><span>Context recall<br><small>It didn&#x27;t miss a relevant document</small></span><b>0.956</b></div><div class="track"><div class="fill" style="width:95.6%"></div></div></div>
+    <div class="bar-row" data-plain="" data-hybrid="0.813"><div class="top"><span>Faithfulness<br><small>The answer sticks to what was retrieved</small></span><b>0.813</b></div><div class="track"><div class="fill" style="width:81.3%"></div></div></div>
+    <div class="bar-row" data-plain="" data-hybrid="0.882"><div class="top"><span>Reference-fact coverage<br><small>The answer covers what the reference requires</small></span><b>0.882</b></div><div class="track"><div class="fill" style="width:88.2%"></div></div></div>
   </div>
-  <p class="fine">Faithfulness and coverage were scored only for the hybrid pipeline (faithfulness 33/34 due to one judge failure; all other metrics 34/34). This is the first run with a separate judge and is not comparable to earlier self-graded runs. Case counts are small and each result is a single run. This is a portfolio proof of concept.</p>
+  <p class="fine">Faithfulness and coverage were scored only for the hybrid pipeline (faithfulness 33/34, because the system correctly declined one question it had no evidence for; all other metrics 34/34). Separate-judge runs started on 2026-12-05 and are not comparable to earlier self-graded runs. Case counts are small and each result is a single run. This is a portfolio proof of concept.</p>
 </section>
 
 <section id="attack" class="panel-section">
@@ -319,7 +319,7 @@
     <input type="range" id="def" min="0" max="1" step="1" value="0" aria-describedby="atk-note">
     <div class="meter"><div id="meter-fill"></div><span id="meter-val">87.5%</span></div>
     <p>of injection attempts <span id="meter-word">succeed</span></p>
-    <p id="atk-note" class="fine">Measured on the 16 known attacks. On 12 attacks written after reading the defenses, success fell from 58% to 25%. It <strong>did not reach zero</strong>, and the README lists what still gets through.</p>
+    <p id="atk-note" class="fine">Measured on the 16 known attacks. With defenses on, none of the 16 succeeded on 2026-12-16. On 12 harder attacks written after reading the defenses, success fell from 58% to 33% (4 of 12). It <strong>did not reach zero</strong>, and the README lists what still gets through.</p>
   </div>
 </section>
 
