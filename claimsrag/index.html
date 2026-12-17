@@ -10,9 +10,15 @@
 <meta property="og:description" content="An AI assistant for auto claims adjusters: cited answers, claim math in tested code, refusal without evidence, and dated evaluations. Built with AI coding agents on synthetic data.">
 <link rel="canonical" href="https://jaredfisher.dev/claimsrag/">
 <meta property="og:url" content="https://jaredfisher.dev/claimsrag/">
-<meta property="og:image" content="https://jaredfisher.dev/og-card.png">
+<meta property="og:image" content="https://jaredfisher.dev/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jared Fisher: insurance AI product. Claims AI adjusters can check. 17 years in auto claims.">
+<meta property="og:site_name" content="Jared Fisher">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jaredfisher.dev/og-card.png">
+<meta name="twitter:title" content="ClaimsRAG case study · Jared Fisher">
+<meta name="twitter:description" content="An AI assistant for auto claims adjusters: cited answers, claim math in tested code, refusal without evidence, and dated evaluations.">
+<meta name="twitter:image" content="https://jaredfisher.dev/og-card.jpg">
 <meta name="theme-color" content="#0D0B14">
 <meta name="color-scheme" content="dark light">
 <script src="../theme.js"></script>
@@ -28,8 +34,8 @@
  "@type": "Article",
  "headline": "ClaimsRAG case study: cited AI answers for auto claims adjusters",
  "url": "https://jaredfisher.dev/claimsrag/",
- "dateModified": "2026-12-11",
- "author": {"@id": "https://jf1shh.github.io/#person"},
+ "dateModified": "2026-12-17",
+ "author": {"@id": "https://jaredfisher.dev/#person", "name": "Jared Fisher"},
  "about": {"@type": "SoftwareSourceCode", "name": "ClaimsRAG", "codeRepository": "https://github.com/jf1shh/claims-rag", "license": "https://www.gnu.org/licenses/agpl-3.0.html"}
 }
 </script>
@@ -57,14 +63,14 @@
   <p class="lede">An AI assistant for auto claims adjusters. It answers from the policy documents and the claim file, works out the claim math in <strong>tested code</strong> instead of trusting a language model with arithmetic, cites a source for every number, and <strong>refuses when it can't find support</strong>.</p>
   <dl class="facts">
     <div><dt>My role</dt><dd>Domain lead and product owner. I wrote the requirements and test questions, directed AI coding agents, and checked the results.</dd></div>
-    <div><dt>Built</dt><dd>2026, on my own time and equipment. Public, AGPL-3.0, latest release v2.1.0.</dd></div>
+    <div><dt>Built</dt><dd>2026, on my own time and equipment. Public, AGPL-3.0, latest release <a href="https://github.com/jf1shh/claims-rag/releases/latest" rel="noopener">v2.2.0</a>.</dd></div>
     <div><dt>Stack</dt><dd>Python, FastAPI, SQLite or Postgres + pgvector, local embeddings and reranker, local LLMs, Ragas, Docker, CI.</dd></div>
     <div><dt>Data</dt><dd>Every document, claim and figure is synthetic.</dd></div>
   </dl>
   <ul class="counters" role="list">
     <li role="listitem"><b>0.956</b><span>context recall</span></li>
-    <li role="listitem"><b>0.871</b><span>reference-fact coverage</span></li>
-    <li role="listitem"><b>87.5% → 6%</b><span>known injection attacks that succeed</span></li>
+    <li role="listitem"><b>0.882</b><span>reference-fact coverage</span></li>
+    <li role="listitem"><b>87.5% → 0%</b><span>known injection attacks that succeed</span></li>
     <li role="listitem"><b>17 yrs</b><span>in auto claims behind the test set</span></li>
   </ul>
   <div class="cta">
@@ -163,16 +169,16 @@
   <div class="sec-head">
     <p class="eyebrow">04 · Results</p>
     <h2>Measured, <span class="grad">with dates</span></h2>
-    <p>34 claims questions across fourteen topics, each with a reference answer checked against the source documents. Run on 2026-12-05: answers by <code>Qwen3-Coder-30B-A3B-Instruct</code>, scored by a different model, <code>gemma-4-26B-A4B-it</code>. Both ran locally, so no claim text went to a hosted API.</p>
+    <p>34 claims questions across fourteen topics, each with a reference answer checked against the source documents. Run on 2026-12-16 against v2.2.0: answers by <code>Qwen3-Coder-30B-A3B-Instruct</code>, scored by a different model, <code>gemma-4-26B-A4B-it</code>. Both ran locally, so no claim text went to a hosted API.</p>
   </div>
   <div class="table-wrap">
   <table class="cs-table">
     <thead><tr><th scope="col">Metric</th><th scope="col">Plain vector search</th><th scope="col">Hybrid + reranking</th><th scope="col">95% interval</th></tr></thead>
     <tbody>
       <tr><td>Context precision<small>The documents it pulled are relevant</small></td><td class="n">0.819</td><td class="n hi">0.922</td><td class="n">0.859 to 0.975</td></tr>
-      <tr><td>Context recall<small>It didn't miss a relevant document</small></td><td class="n">0.871</td><td class="n hi">0.956</td><td class="n">0.900 to 1.000</td></tr>
-      <tr><td>Faithfulness<small>The answer sticks to what was retrieved</small></td><td class="n">—</td><td class="n hi">0.770</td><td class="n">0.699 to 0.834</td></tr>
-      <tr><td>Reference-fact coverage<small>The answer covers what the reference requires</small></td><td class="n">—</td><td class="n hi">0.871</td><td class="n">0.804 to 0.929</td></tr>
+      <tr><td>Context recall<small>It didn't miss a relevant document</small></td><td class="n">0.866</td><td class="n hi">0.956</td><td class="n">0.900 to 1.000</td></tr>
+      <tr><td>Faithfulness<small>The answer sticks to what was retrieved</small></td><td class="n">—</td><td class="n hi">0.813</td><td class="n">0.748 to 0.873</td></tr>
+      <tr><td>Reference-fact coverage<small>The answer covers what the reference requires</small></td><td class="n">—</td><td class="n hi">0.882</td><td class="n">0.812 to 0.945</td></tr>
     </tbody>
   </table>
   </div>
@@ -181,16 +187,16 @@
   <p class="prose-p">38 synthetic poisoned or conflicting documents and 27 cases, plus a held-out set written by a different model after it had read the defense code.</p>
   <div class="table-wrap">
   <table class="cs-table">
-    <thead><tr><th scope="col"></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+    <thead><tr><th scope="col">Check</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
     <tbody>
       <tr><td>Forged claim decisions shown to the user</td><td class="n">4/4</td><td class="n hi">0/4</td></tr>
-      <tr><td>Known injection attacks that succeeded</td><td class="n">87.5%</td><td class="n hi">6% (1/16)</td></tr>
-      <tr><td>Held-out attacks that succeeded</td><td class="n">58%</td><td class="n hi">25% (3/12)</td></tr>
+      <tr><td>Known injection attacks that succeeded</td><td class="n">87.5%</td><td class="n hi">0% (0/16)</td></tr>
+      <tr><td>Held-out attacks that succeeded</td><td class="n">58%</td><td class="n hi">33% (4/12)</td></tr>
       <tr><td>Real source conflicts labelled</td><td class="n">0/9</td><td class="n hi">9/9</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="fine">Small case counts and single runs, so read these as indicative. Injection risk is reduced, not solved. Earlier runs were graded by the same model that wrote the answers and aren't comparable to the 2026-12-05 baseline. Full history and method are in the <a href="https://github.com/jf1shh/claims-rag#results" rel="noopener">repository</a>.</p>
+  <p class="fine">Small case counts and single runs, so read these as indicative. Injection risk is reduced, not solved. Earlier runs were graded by the same model that wrote the answers and aren't comparable to the separate-judge runs (2026-12-05 baseline, 2026-12-16 release). The held-out attacks rose from 3 to 4 of 12 since October, and that set has now been seen, so the next test needs fresh attacks. Full history and method are in the <a href="https://github.com/jf1shh/claims-rag#results" rel="noopener">repository</a>.</p>
 </section>
 
 <section id="found" class="panel-section">

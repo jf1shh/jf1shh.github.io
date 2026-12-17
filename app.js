@@ -186,9 +186,9 @@
   def.addEventListener('input', () => {
     const on = +def.value === 1;
     $('#def-state').textContent = on ? 'on' : 'off';
-    $('#meter-fill').style.width = on ? '6%' : '87.5%';
-    $('#meter-val').textContent = on ? '6%' : '87.5%';
-    $('#meter-word').textContent = on ? 'still succeed' : 'succeed';
+    $('#meter-fill').style.width = on ? '0%' : '87.5%';
+    $('#meter-val').textContent = on ? '0%' : '87.5%';
+    $('#meter-word').textContent = on ? 'succeed (0 of 16)' : 'succeed';
     atk.classList.toggle('safe', on);
   });
 

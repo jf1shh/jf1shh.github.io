@@ -3,6 +3,8 @@
 (function () {
   'use strict';
   var KEY = 'theme', root = document.documentElement;
+  /* Mark JS on first paint so header buttons that JS reveals keep their space (no layout shift). */
+  root.classList.add('tjs');
   var BG = { dark: '#0D0B14', light: '#F7F5FC' };
   var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
   function stored() { try { var t = localStorage.getItem(KEY); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; } }
