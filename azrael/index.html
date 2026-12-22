@@ -518,13 +518,13 @@
   const texData = {
     albedo: {
       src: "textures_webp/tex_albedo.webp",
-      title: "Base Color / Albedo (Optimized Packed UVs)",
-      desc: "Delighted blood-crimson enameled armor plates, aged antique gold visor and Cross of St. Dumas, dark chainmail undersuit, and leather straps — re-baked onto 175 consolidated, uniform-texel-density UV islands."
+      title: "Base Color / Albedo (Anatomical Game-Ready UVs)",
+      desc: "Delighted blood-crimson enameled armor plates, aged antique gold visor and Cross of St. Dumas, dark chainmail undersuit, and leather straps — re-baked onto 31 anatomical body-region UV islands (Head/Hood, Chest, Back, Tabard, Arms, Gauntlets, Hands, Thighs, Greaves, and Boots)."
     },
     uv: {
       src: "textures_webp/tex_uv_layout.webp",
-      title: "Optimized UV Island Layout (175 Consolidated Islands)",
-      desc: "Consolidated via seam-pruned LSCM unwrap and uniform texel-density packing — eliminating scattered micro-fragments and maximizing texture space across armor plates, hood, and tabard."
+      title: "Game-Ready Anatomical UV Layout (31 Body-Region Islands)",
+      desc: "Segmented by UE5 skeleton regions with hidden inner-limb and back-of-hood seams, upright shell alignment, 0 stretched triangles, and hero texel-density priority on the visor/hood and chest."
     },
     normal: {
       src: "textures_webp/tex_normal.webp",
