@@ -405,11 +405,12 @@
     <p class="sec-label">// 06 · 6K PBR maps</p>
     <h2>Texture &amp; Mask Inspector</h2>
     <div class="btn-row" id="texBtns">
-      <button class="active" type="button" data-tex="albedo">Albedo (6K)</button>
-      <button type="button" data-tex="normal">Normal (6K)</button>
-      <button type="button" data-tex="roughness">Roughness (6K)</button>
-      <button type="button" data-tex="metallic">Metallic (6K)</button>
-      <button type="button" data-tex="eyeglow">Visor Eye-Glow Mask (2K)</button>
+      <button class="active" type="button" data-tex="albedo">Albedo (Packed UVs)</button>
+      <button type="button" data-tex="uv">UV Island Layout</button>
+      <button type="button" data-tex="normal">Normal</button>
+      <button type="button" data-tex="roughness">Roughness</button>
+      <button type="button" data-tex="metallic">Metallic</button>
+      <button type="button" data-tex="eyeglow">Visor Eye-Glow Mask</button>
     </div>
     <div class="media-frame">
       <div class="tex-grid">
@@ -517,8 +518,13 @@
   const texData = {
     albedo: {
       src: "textures_webp/tex_albedo.webp",
-      title: "Base Color / Albedo (6144 × 6144)",
-      desc: "Delighted blood-crimson enameled armor plates, aged antique gold visor and Cross of St. Dumas, dark chainmail undersuit, and leather straps."
+      title: "Base Color / Albedo (Optimized Packed UVs)",
+      desc: "Delighted blood-crimson enameled armor plates, aged antique gold visor and Cross of St. Dumas, dark chainmail undersuit, and leather straps — re-baked onto 175 consolidated, uniform-texel-density UV islands."
+    },
+    uv: {
+      src: "textures_webp/tex_uv_layout.webp",
+      title: "Optimized UV Island Layout (175 Consolidated Islands)",
+      desc: "Consolidated via seam-pruned LSCM unwrap and uniform texel-density packing — eliminating scattered micro-fragments and maximizing texture space across armor plates, hood, and tabard."
     },
     normal: {
       src: "textures_webp/tex_normal.webp",
