@@ -120,6 +120,27 @@
     margin-top: 4px;
   }
   section { margin-bottom: 72px; scroll-margin-top: 78px; }
+  .wip-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.42);
+    color: #FDE68A;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .wip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #F59E0B;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.85);
+    flex-shrink: 0;
+  }
   .sec-label {
     font-family: "JetBrains Mono", ui-monospace, monospace;
     font-size: 0.76rem;
@@ -162,11 +183,58 @@
     border-color: var(--violet);
     background: rgba(124, 58, 237, 0.24);
   }
+  .viewer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .viewer-control-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 7px;
+    background: rgba(20, 17, 34, 0.56);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .viewer-group-label {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lavender);
+    padding: 0 6px 0 4px;
+  }
+  .viewer-control-group button {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 6px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+  }
+  .viewer-control-group button.active,
+  .viewer-control-group button:hover {
+    color: #fff;
+    border-color: var(--violet);
+    background: rgba(124, 58, 237, 0.24);
+  }
   model-viewer {
     width: 100%;
     height: min(68vh, 640px);
     background: radial-gradient(circle at 50% 42%, #1a162b 0%, #07060d 78%);
     display: block;
+    transition: background 0.25s ease;
+  }
+  model-viewer.neutral-stage {
+    background: radial-gradient(circle at 50% 42%, #3a3d46 0%, #24262d 72%, #181a20 100%);
   }
   .mood-stage {
     position: relative;
@@ -277,6 +345,7 @@
     <a href="#reveal">Reveal</a>
     <a href="#viewer-3d">3D Viewer</a>
     <a href="#lighting">Lighting</a>
+    <a href="#gameplay">Gameplay</a>
     <a href="#reels">Reels</a>
     <a href="#breakdown">Passes</a>
     <a href="#textures">6K PBR</a>
@@ -286,15 +355,16 @@
 
 <main id="main" class="wrap">
   <header class="hero">
-    <p class="eyebrow">// Real-time character art · Unreal Engine 5.9 · MCP-automated pipeline</p>
+    <p class="eyebrow">// Real-time character art · Unreal Engine 5.9 · Work in Progress</p>
     <h1>Azrael — <span class="grad">Sword of Azrael</span></h1>
     <p class="sub">
-      Game-ready real-time character built and rendered in Unreal Engine 5.9. Full-body blood-crimson and aged-gold armor with 6K micro-detailed PBR maps, a UE 5.9 Cloth velvet cape, an 89-bone Manny skeleton with 8 planted animations, volumetric god-rays, and a forged Damascus broadsword with multi-layer Niagara fire.
+      Game-ready real-time character built and rendered in Unreal Engine 5.9. Full-body blood-crimson and aged-gold armor with 4K–6K micro-detailed PBR maps, a clasp-mounted UE 5.9 Cloth velvet cape, an 89-bone Manny skeleton with 8 HEMA-cleared animations, volumetric god-rays, and a forged Damascus broadsword with multi-layer Niagara fire.
     </p>
+    <p class="wip-banner" role="status"><span class="wip-dot" aria-hidden="true"></span><strong>Work in Progress (WIP):</strong> Active lookdev, topology, UV optimization, and combat animation polish in progress.</p>
     <div class="specs" role="list">
       <div class="spec" role="listitem"><div class="k">Engine</div><div class="v">Unreal Engine 5.9</div></div>
       <div class="spec" role="listitem"><div class="k">Geometry</div><div class="v">45,819 quads</div></div>
-      <div class="spec" role="listitem"><div class="k">Textures</div><div class="v">6K armor · 4K sword</div></div>
+      <div class="spec" role="listitem"><div class="k">Textures</div><div class="v">4K–6K PBR · 31 UV shells</div></div>
       <div class="spec" role="listitem"><div class="k">Rig &amp; Anims</div><div class="v">89 bones · 8 clips</div></div>
       <div class="spec" role="listitem"><div class="k">LookDev &amp; FX</div><div class="v">Lumen · ACES · Niagara</div></div>
     </div>
@@ -315,12 +385,23 @@
   <section id="viewer-3d">
     <p class="sec-label">// 02 · Interactive WebGL</p>
     <h2>Live 3D Inspector</h2>
-    <p class="section-note">Drag to orbit Azrael live in 3D, scroll to zoom, or snap to a studio camera preset (1.8 MB Draco + WebP compressed GLB).</p>
+    <p class="section-note">Drag to orbit Azrael live in 3D, scroll to zoom, snap to a studio camera preset, toggle real-time wireframe topology, or switch between Dramatic and Neutral Studio lighting (1.8 MB Draco + WebP compressed GLB).</p>
     <div class="btn-row" id="camBtns">
       <button class="active" type="button" data-orbit="18deg 82deg 2.65m" data-target="0m 1.02m 0m">Full Hero</button>
       <button type="button" data-orbit="12deg 78deg 0.95m" data-target="0m 1.62m 0m">Visor Close-Up</button>
       <button type="button" data-orbit="-32deg 82deg 1.45m" data-target="-0.35m 0.85m 0.15m">Flaming Sword</button>
       <button type="button" data-orbit="165deg 80deg 2.55m" data-target="0m 1.05m 0m">Back Cape</button>
+    </div>
+    <div class="viewer-controls" role="group" aria-label="Studio inspection controls">
+      <div class="viewer-control-group" id="viewerLightBtns" role="group" aria-label="Lighting mode">
+        <span class="viewer-group-label">Lighting</span>
+        <button class="active" type="button" data-light="dramatic" aria-pressed="true">Dramatic Studio</button>
+        <button type="button" data-light="neutral" aria-pressed="false">Neutral Studio</button>
+      </div>
+      <div class="viewer-control-group" role="group" aria-label="Mesh inspection">
+        <span class="viewer-group-label">Inspect</span>
+        <button id="wireframeBtn" type="button" aria-pressed="false">Wireframe</button>
+      </div>
     </div>
     <div class="media-frame">
       <model-viewer
@@ -331,6 +412,7 @@
         auto-rotate
         auto-rotate-delay="2500"
         rotation-per-second="14deg"
+        environment-image="legacy"
         shadow-intensity="1.2"
         exposure="1.05"
         tone-mapping="aces"
@@ -359,8 +441,20 @@
     </div>
   </section>
 
+  <section id="gameplay">
+    <p class="sec-label">// 04 · Playable Blueprint</p>
+    <h2>Playable Third-Person Gameplay (UE 5.9)</h2>
+    <p class="section-note">Azrael is wired as a playable third-person <code>Character</code> Blueprint (<code>BP_Azrael_Hero</code> + <code>GM_Azrael</code>) in <code>L_Azrael_Playable</code> with over-the-shoulder camera lag, 31-island anatomical 4K PBR armor, live flaming sword Niagara trails, and zero-clipping cape motion down a gothic obsidian colonnade.</p>
+    <div class="media-frame">
+      <video loop muted playsinline controls poster="stills_webp/10_hero_playable_gameplay.webp">
+        <source src="videos/Azrael_Playable_Gameplay.webm" type="video/webm">
+        <source src="videos/Azrael_Playable_Gameplay.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
   <section id="reels">
-    <p class="sec-label">// 04 · Turntable &amp; motion</p>
+    <p class="sec-label">// 05 · Turntable &amp; motion</p>
     <h2>360&deg; Turntable &amp; 8-Animation Action Reel</h2>
     <p class="section-note">Full 360&deg; studio orbit alongside all 8 retargeted UE5 Manny animations (Idle, Combat Warmup, Fighting Stance, Walk, Power Walk, Sprint, Counter Attack, and Rooftop Drop Landing) with ground-planted boots.</p>
     <div class="two-col">
@@ -380,7 +474,7 @@
   </section>
 
   <section id="breakdown">
-    <p class="sec-label">// 05 · G-Buffer &amp; topology</p>
+    <p class="sec-label">// 06 · G-Buffer &amp; topology</p>
     <h2>Interactive Render Pass Breakdown</h2>
     <p class="section-note">Drag the divider left or right to compare the final Lumen + ACES beauty render against Detail Lighting, Base Color, World Normal, and Wireframe from the exact same camera.</p>
     <div class="btn-row" id="passBtns">
@@ -402,7 +496,7 @@
   </section>
 
   <section id="textures">
-    <p class="sec-label">// 06 · 6K PBR maps</p>
+    <p class="sec-label">// 07 · 6K PBR maps</p>
     <h2>Texture &amp; Mask Inspector</h2>
     <div class="btn-row" id="texBtns">
       <button class="active" type="button" data-tex="albedo">Albedo (Packed UVs)</button>
@@ -429,7 +523,7 @@
   </section>
 
   <section id="stills">
-    <p class="sec-label">// 07 · High-res stills</p>
+    <p class="sec-label">// 08 · High-res stills</p>
     <h2>Detail Renders &amp; Summary Sheet</h2>
     <div class="gallery">
       <figure>
@@ -475,6 +569,73 @@
       mv.cameraOrbit = btn.dataset.orbit;
       mv.cameraTarget = btn.dataset.target;
     });
+  });
+
+  const viewerLightPresets = {
+    dramatic: { env: "legacy", exposure: "1.05", shadow: "1.2", neutral: false },
+    neutral: { env: "neutral", exposure: "1.18", shadow: "0.75", neutral: true }
+  };
+
+  document.querySelectorAll("#viewerLightBtns button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const preset = viewerLightPresets[btn.dataset.light];
+      if (!preset) return;
+      document.querySelectorAll("#viewerLightBtns button").forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-pressed", String(isActive));
+      });
+      mv.setAttribute("environment-image", preset.env);
+      mv.setAttribute("exposure", preset.exposure);
+      mv.setAttribute("shadow-intensity", preset.shadow);
+      mv.classList.toggle("neutral-stage", preset.neutral);
+    });
+  });
+
+  let wireframeOn = false;
+  const wireframeBtn = document.getElementById("wireframeBtn");
+
+  function findModelViewerScene(el) {
+    const syms = Object.getOwnPropertySymbols(el);
+    const sceneSym =
+      syms.find((s) => s.description === "scene" && typeof el[s]?.traverse === "function") ||
+      syms.find((s) => typeof el[s]?.traverse === "function");
+    return sceneSym ? el[sceneSym] : null;
+  }
+
+  function applyWireframe() {
+    const scene = findModelViewerScene(mv);
+    const root = scene?.model;
+    if (!root || typeof root.traverse !== "function") return false;
+    root.traverse((obj) => {
+      if (!obj.isMesh || !obj.material) return;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      mats.forEach((mat) => {
+        if (!mat) return;
+        mat.wireframe = wireframeOn;
+        mat.needsUpdate = true;
+      });
+    });
+    scene.queueRender?.();
+    return true;
+  }
+
+  wireframeBtn.addEventListener("click", () => {
+    wireframeOn = !wireframeOn;
+    wireframeBtn.classList.toggle("active", wireframeOn);
+    wireframeBtn.setAttribute("aria-pressed", String(wireframeOn));
+    applyWireframe();
+  });
+
+  mv.addEventListener("load", () => {
+    const scene = findModelViewerScene(mv);
+    if (!scene?.model) {
+      wireframeBtn.disabled = true;
+      wireframeBtn.classList.remove("active");
+      wireframeBtn.setAttribute("aria-pressed", "false");
+      return;
+    }
+    if (wireframeOn) applyWireframe();
   });
 
   document.querySelectorAll("#moodBtns button").forEach((btn) => {
