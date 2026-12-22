@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azrael — Sword of Azrael | Unreal Engine 5.9 Character Showcase · Jared Fisher</title>
+<meta name="description" content="Real-time game-ready Azrael character showcase built in Unreal Engine 5.9 with 6K micro-detailed PBR armor, UE 5.9 Cloth cape, Niagara flaming sword, 8 animations, and live 3D web viewer.">
+<link rel="canonical" href="https://jaredfisher.dev/azrael/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaredfisher.dev/azrael/">
+<meta property="og:title" content="Azrael — Sword of Azrael | Unreal Engine 5.9 Character Showcase">
+<meta property="og:description" content="Real-time Unreal Engine 5.9 character showcase with 6K PBR armor, Niagara fire, 8 planted animations, 3-mood lighting switcher, and interactive 3D inspector.">
+<meta property="og:image" content="https://jaredfisher.dev/azrael/stills_webp/01_breakdown_beauty.webp">
+<meta property="og:site_name" content="Jared Fisher">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Azrael — Sword of Azrael | Unreal Engine 5.9 Character Showcase">
+<meta name="twitter:description" content="Real-time Unreal Engine 5.9 character showcase with 6K PBR armor, Niagara fire, 8 animations, and live 3D web viewer.">
+<meta name="twitter:image" content="https://jaredfisher.dev/azrael/stills_webp/01_breakdown_beauty.webp">
+<meta name="theme-color" content="#0D0B14">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="shortcut icon" href="../assets/favicon.ico">
+<link rel="preload" href="../assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  @font-face {
+    font-family: "Inter";
+    src: url("../assets/fonts/inter-var-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  :root {
+    --ink: #0D0B14;
+    --indigo: #1E1B4B;
+    --panel: rgba(20, 17, 34, 0.84);
+    --border: rgba(255, 255, 255, 0.14);
+    --violet: #7C3AED;
+    --lavender: #C4B5FD;
+    --spark: #0EA5E9;
+    --mist: rgba(244, 242, 250, 0.92);
+    --muted: rgba(244, 242, 250, 0.68);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background:
+      radial-gradient(900px 540px at 82% -10%, rgba(124, 58, 237, 0.22), transparent 60%),
+      radial-gradient(640px 440px at 10% 18%, rgba(14, 165, 233, 0.10), transparent 62%),
+      var(--ink);
+    color: var(--mist);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--lavender); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--violet); color: #fff; padding: 10px 14px; z-index: 50;
+  }
+  .skip:focus { left: 12px; top: 12px; border-radius: 8px; }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px 24px;
+    background: rgba(13, 11, 20, 0.84);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--mist); }
+  .topbar-nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.9rem; }
+  .topbar-nav a { color: var(--muted); }
+  .topbar-nav a:hover { color: var(--lavender); text-decoration: none; }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 48px 24px 96px; }
+  header.hero { margin-bottom: 40px; }
+  .eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--lavender);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .grad {
+    background: linear-gradient(90deg, var(--lavender), var(--violet) 65%, var(--spark));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub { color: var(--muted); max-width: 780px; margin-top: 14px; font-size: 1.05rem; }
+  .specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin: 28px 0 44px;
+  }
+  .spec {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .spec .k {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .spec .v {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--mist);
+    margin-top: 4px;
+  }
+  section { margin-bottom: 72px; scroll-margin-top: 78px; }
+  .sec-label {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.76rem;
+    color: var(--lavender);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  h2 {
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .section-note { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; max-width: 760px; }
+  .media-frame {
+    background: #050409;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+  }
+  video { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .btn-row button {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+  }
+  .btn-row button.active,
+  .btn-row button:hover {
+    color: #fff;
+    border-color: var(--violet);
+    background: rgba(124, 58, 237, 0.24);
+  }
+  model-viewer {
+    width: 100%;
+    height: min(68vh, 640px);
+    background: radial-gradient(circle at 50% 42%, #1a162b 0%, #07060d 78%);
+    display: block;
+  }
+  .mood-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #050409;
+  }
+  .mood-stage img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transition: opacity 0.35s ease;
+  }
+  .mood-stage img.active { opacity: 1; }
+  .compare-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    user-select: none;
+    cursor: ew-resize;
+    touch-action: none;
+  }
+  .compare-box img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    pointer-events: none;
+  }
+  .compare-overlay {
+    position: absolute; inset: 0;
+    width: 50%;
+    overflow: hidden;
+    border-right: 2px solid var(--lavender);
+  }
+  .compare-overlay img { width: 100%; max-width: none; height: 100%; }
+  .badge {
+    position: absolute; top: 14px;
+    padding: 4px 10px;
+    background: rgba(13, 11, 20, 0.82);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lavender);
+    z-index: 3;
+  }
+  .badge-left { left: 14px; }
+  .badge-right { right: 14px; }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 20px;
+  }
+  .tex-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 500px) 1fr;
+    gap: 24px;
+    align-items: center;
+    padding: 24px;
+    background: var(--panel);
+  }
+  @media (max-width: 820px) {
+    .tex-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+  }
+  .tex-grid img {
+    width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+    border-radius: 10px; border: 1px solid var(--border); background: #050409;
+  }
+  .tex-meta h3 { font-size: 1.2rem; color: var(--lavender); margin-bottom: 8px; }
+  .tex-meta p { color: var(--muted); margin-bottom: 14px; }
+  .tex-meta ul { list-style: none; display: grid; gap: 8px; font-size: 0.93rem; }
+  .tex-meta li::before { content: "// "; color: var(--violet); font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 18px;
+  }
+  .gallery figure {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .gallery img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+  .gallery figcaption { padding: 12px 16px; font-size: 0.9rem; color: var(--muted); }
+  footer {
+    max-width: 1220px; margin: 0 auto; padding: 32px 24px 64px;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.88rem; display: grid; gap: 8px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .mood-stage img { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to showcase</a>
+
+<header class="topbar">
+  <a class="topbar-left" href="../">
+    <img src="../assets/mark-only.svg" alt="" width="28" height="26" aria-hidden="true">
+    <span>← Jared Fisher</span>
+  </a>
+  <nav class="topbar-nav" aria-label="Showcase sections">
+    <a href="#reveal">Reveal</a>
+    <a href="#viewer-3d">3D Viewer</a>
+    <a href="#lighting">Lighting</a>
+    <a href="#reels">Reels</a>
+    <a href="#breakdown">Passes</a>
+    <a href="#textures">6K PBR</a>
+    <a href="#stills">Stills</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <header class="hero">
+    <p class="eyebrow">// Real-time character art · Unreal Engine 5.9 · MCP-automated pipeline</p>
+    <h1>Azrael — <span class="grad">Sword of Azrael</span></h1>
+    <p class="sub">
+      Game-ready real-time character built and rendered in Unreal Engine 5.9. Full-body blood-crimson and aged-gold armor with 6K micro-detailed PBR maps, a UE 5.9 Cloth velvet cape, an 89-bone Manny skeleton with 8 planted animations, volumetric god-rays, and a forged Damascus broadsword with multi-layer Niagara fire.
+    </p>
+    <div class="specs" role="list">
+      <div class="spec" role="listitem"><div class="k">Engine</div><div class="v">Unreal Engine 5.9</div></div>
+      <div class="spec" role="listitem"><div class="k">Geometry</div><div class="v">45,819 quads</div></div>
+      <div class="spec" role="listitem"><div class="k">Textures</div><div class="v">6K armor · 4K sword</div></div>
+      <div class="spec" role="listitem"><div class="k">Rig &amp; Anims</div><div class="v">89 bones · 8 clips</div></div>
+      <div class="spec" role="listitem"><div class="k">LookDev &amp; FX</div><div class="v">Lumen · ACES · Niagara</div></div>
+    </div>
+  </header>
+
+  <section id="reveal">
+    <p class="sec-label">// 01 · Cinematic reveal</p>
+    <h2>Real-Time Hero Reveal</h2>
+    <p class="section-note">Rendered out of UE 5.9 Movie Render Queue with a 4-softbox RectLight Rembrandt rig, volumetric fog, drifting ambient embers, and ACES filmic grading.</p>
+    <div class="media-frame">
+      <video autoplay loop muted playsinline controls poster="stills_webp/07_hero_closeup_visor.webp">
+        <source src="videos/Azrael_Hero_Reveal.webm" type="video/webm">
+        <source src="videos/Azrael_Hero_Reveal.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <section id="viewer-3d">
+    <p class="sec-label">// 02 · Interactive WebGL</p>
+    <h2>Live 3D Inspector</h2>
+    <p class="section-note">Drag to orbit Azrael live in 3D, scroll to zoom, or snap to a studio camera preset (1.8 MB Draco + WebP compressed GLB).</p>
+    <div class="btn-row" id="camBtns">
+      <button class="active" type="button" data-orbit="18deg 82deg 2.65m" data-target="0m 1.02m 0m">Full Hero</button>
+      <button type="button" data-orbit="12deg 78deg 0.95m" data-target="0m 1.62m 0m">Visor Close-Up</button>
+      <button type="button" data-orbit="-32deg 82deg 1.45m" data-target="-0.35m 0.85m 0.15m">Flaming Sword</button>
+      <button type="button" data-orbit="165deg 80deg 2.55m" data-target="0m 1.05m 0m">Back Cape</button>
+    </div>
+    <div class="media-frame">
+      <model-viewer
+        id="azrael3d"
+        src="model/azrael_web.glb"
+        poster="stills_webp/01_breakdown_beauty.webp"
+        camera-controls
+        auto-rotate
+        auto-rotate-delay="2500"
+        rotation-per-second="14deg"
+        shadow-intensity="1.2"
+        exposure="1.05"
+        tone-mapping="aces"
+        camera-orbit="18deg 82deg 2.65m"
+        camera-target="0m 1.02m 0m"
+        alt="Interactive 3D model of Azrael in Unreal Engine 5.9"
+      ></model-viewer>
+    </div>
+  </section>
+
+  <section id="lighting">
+    <p class="sec-label">// 03 · LookDev lighting</p>
+    <h2>Interactive 3-Mood Lighting Switcher</h2>
+    <p class="section-note">Exact same hero camera captured live in UE 5.9 across three lighting moods to verify material response under neutral studio, cold moonlight, and warm ember rigs.</p>
+    <div class="btn-row" id="moodBtns">
+      <button class="active" type="button" data-mood="studio">Obsidian Studio (Rembrandt)</button>
+      <button type="button" data-mood="moonlight">Gotham Moonlight (Cold vs. Fire)</button>
+      <button type="button" data-mood="cathedral">Cathedral Hellfire (Amber God-Rays)</button>
+    </div>
+    <div class="media-frame">
+      <div class="mood-stage">
+        <img class="active" data-mood="studio" src="stills_webp/mood_01_studio.webp" alt="Azrael under Obsidian Studio Rembrandt lighting">
+        <img data-mood="moonlight" src="stills_webp/mood_02_moonlight.webp" alt="Azrael under cold Gotham Moonlight lighting">
+        <img data-mood="cathedral" src="stills_webp/mood_03_cathedral.webp" alt="Azrael under warm Cathedral Hellfire lighting">
+      </div>
+    </div>
+  </section>
+
+  <section id="reels">
+    <p class="sec-label">// 04 · Turntable &amp; motion</p>
+    <h2>360&deg; Turntable &amp; 8-Animation Action Reel</h2>
+    <p class="section-note">Full 360&deg; studio orbit alongside all 8 retargeted UE5 Manny animations (Idle, Combat Warmup, Fighting Stance, Walk, Power Walk, Sprint, Counter Attack, and Rooftop Drop Landing) with ground-planted boots.</p>
+    <div class="two-col">
+      <div class="media-frame">
+        <video autoplay loop muted playsinline controls poster="stills_webp/01_breakdown_beauty.webp">
+          <source src="videos/Azrael_Turntable_360.webm" type="video/webm">
+          <source src="videos/Azrael_Turntable_360.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="media-frame">
+        <video loop muted playsinline controls poster="stills_webp/09_hero_action_strike.webp">
+          <source src="videos/Azrael_Animation_Reel.webm" type="video/webm">
+          <source src="videos/Azrael_Animation_Reel.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section id="breakdown">
+    <p class="sec-label">// 05 · G-Buffer &amp; topology</p>
+    <h2>Interactive Render Pass Breakdown</h2>
+    <p class="section-note">Drag the divider left or right to compare the final Lumen + ACES beauty render against Detail Lighting, Base Color, World Normal, and Wireframe from the exact same camera.</p>
+    <div class="btn-row" id="passBtns">
+      <button class="active" type="button" data-pass="stills_webp/02_breakdown_detail_lighting.webp" data-label="Detail Lighting">Detail Lighting</button>
+      <button type="button" data-pass="stills_webp/03_breakdown_basecolor.webp" data-label="Base Color">Base Color</button>
+      <button type="button" data-pass="stills_webp/04_breakdown_worldnormal.webp" data-label="World Normal">World Normal</button>
+      <button type="button" data-pass="stills_webp/05_breakdown_wireframe.webp" data-label="Wireframe">Wireframe</button>
+    </div>
+    <div class="media-frame">
+      <div class="compare-box" id="compareBox">
+        <img id="rightImg" src="stills_webp/02_breakdown_detail_lighting.webp" alt="Breakdown render pass">
+        <div class="compare-overlay" id="overlay">
+          <img id="leftImg" src="stills_webp/01_breakdown_beauty.webp" alt="Final UE 5.9 beauty render">
+        </div>
+        <span class="badge badge-left">Beauty (Lumen + ACES)</span>
+        <span class="badge badge-right" id="rightLabel">Detail Lighting</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="textures">
+    <p class="sec-label">// 06 · 6K PBR maps</p>
+    <h2>Texture &amp; Mask Inspector</h2>
+    <div class="btn-row" id="texBtns">
+      <button class="active" type="button" data-tex="albedo">Albedo (6K)</button>
+      <button type="button" data-tex="normal">Normal (6K)</button>
+      <button type="button" data-tex="roughness">Roughness (6K)</button>
+      <button type="button" data-tex="metallic">Metallic (6K)</button>
+      <button type="button" data-tex="eyeglow">Visor Eye-Glow Mask (2K)</button>
+    </div>
+    <div class="media-frame">
+      <div class="tex-grid">
+        <img id="texImg" src="textures_webp/tex_albedo.webp" alt="Azrael 6K PBR texture map">
+        <div class="tex-meta">
+          <h3 id="texTitle">Base Color / Albedo (6144 &times; 6144)</h3>
+          <p id="texDesc">Delighted blood-crimson enameled armor plates, aged antique gold visor and Cross of St. Dumas, dark chainmail undersuit, and leather straps.</p>
+          <ul>
+            <li>Unified character UV sheet for clean draw-call efficiency</li>
+            <li>Blended in UE 5.9 with 22&times; tiled seamless hammered-metal micro-normals</li>
+            <li>Zero baked lighting so Lumen softboxes and firelight drive all shading</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stills">
+    <p class="sec-label">// 07 · High-res stills</p>
+    <h2>Detail Renders &amp; Summary Sheet</h2>
+    <div class="gallery">
+      <figure>
+        <img src="stills_webp/07_hero_closeup_visor.webp" alt="Visor and 6K armor detail closeup" loading="lazy">
+        <figcaption>Visor close-up: surgical emissive eye mask, hammered metal micro-pores, and antique gold speculars.</figcaption>
+      </figure>
+      <figure>
+        <img src="stills_webp/08_hero_closeup_sword.webp" alt="Flaming Sword of Azrael closeup" loading="lazy">
+        <figcaption>Sword of Azrael: forged dark Damascus steel with incandescent molten runes and Niagara fire.</figcaption>
+      </figure>
+      <figure>
+        <img src="stills_webp/06_hero_back_cape.webp" alt="Gothic cape and back silhouette" loading="lazy">
+        <figcaption>Gothic cape: UE 5.9 MSM_CLOTH velvet sheen, heavy wool weave normal, and UV-pinned wind billow.</figcaption>
+      </figure>
+      <figure>
+        <img src="stills_webp/09_hero_action_strike.webp" alt="Azrael overhead blazing sword strike" loading="lazy">
+        <figcaption>In-motion combat pose: blazing overhead strike with planted boots and rising embers.</figcaption>
+      </figure>
+      <figure>
+        <img src="Azrael_Portfolio_Sheet.webp" alt="Four-up portfolio summary sheet" loading="lazy">
+        <figcaption>Four-up breakdown sheet: Beauty, Visor Micro-PBR Detail, Detail Lighting, and Wireframe.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Jared Fisher</strong> · <a href="../">jaredfisher.dev</a> · <a href="mailto:xjaredfisher@gmail.com">Email</a> · <a href="https://github.com/jf1shh" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/jaredfisher-ai/" rel="noopener">LinkedIn</a></p>
+  <p>Azrael is a character of DC Comics. This is a non-commercial personal 3D character art and Unreal Engine 5.9 technical showcase. Unreal and Unreal Engine are trademarks of Epic Games, Inc.</p>
+</footer>
+
+<script>
+  const mv = document.getElementById("azrael3d");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    mv.removeAttribute("auto-rotate");
+    document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
+  }
+
+  document.querySelectorAll("#camBtns button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#camBtns button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      mv.cameraOrbit = btn.dataset.orbit;
+      mv.cameraTarget = btn.dataset.target;
+    });
+  });
+
+  document.querySelectorAll("#moodBtns button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mood = btn.dataset.mood;
+      document.querySelectorAll("#moodBtns button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".mood-stage img").forEach((img) => {
+        img.classList.toggle("active", img.dataset.mood === mood);
+      });
+    });
+  });
+
+  const box = document.getElementById("compareBox");
+  const overlay = document.getElementById("overlay");
+  const leftImg = document.getElementById("leftImg");
+  const rightImg = document.getElementById("rightImg");
+  const rightLabel = document.getElementById("rightLabel");
+  function syncWidth() { leftImg.style.width = box.clientWidth + "px"; }
+  window.addEventListener("resize", syncWidth);
+  syncWidth();
+  function moveSlider(clientX) {
+    const rect = box.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    overlay.style.width = (pct * 100) + "%";
+  }
+  let dragging = false;
+  box.addEventListener("pointerdown", (e) => { dragging = true; moveSlider(e.clientX); });
+  window.addEventListener("pointerup", () => { dragging = false; });
+  window.addEventListener("pointermove", (e) => { if (dragging) moveSlider(e.clientX); });
+
+  document.querySelectorAll("#passBtns button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#passBtns button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      rightImg.src = btn.dataset.pass;
+      rightLabel.textContent = btn.dataset.label;
+    });
+  });
+
+  const texData = {
+    albedo: {
+      src: "textures_webp/tex_albedo.webp",
+      title: "Base Color / Albedo (6144 × 6144)",
+      desc: "Delighted blood-crimson enameled armor plates, aged antique gold visor and Cross of St. Dumas, dark chainmail undersuit, and leather straps."
+    },
+    normal: {
+      src: "textures_webp/tex_normal.webp",
+      title: "Tangent-Space Normal Map (6144 × 6144)",
+      desc: "High-frequency armor bevels, hood cloth folds, chainmail weave, and stitched leather seams — blended in UE 5.9 with seamless hammered-metal micro-normals."
+    },
+    roughness: {
+      src: "textures_webp/tex_roughness.webp",
+      title: "Roughness Map (6144 × 6144, Linear)",
+      desc: "Calibrated for sharp metallic highlights on gold gauntlets and visor (0.15–0.38) contrasted against matte monastic hood cloth and leather (0.72–0.88)."
+    },
+    metallic: {
+      src: "textures_webp/tex_metallic.webp",
+      title: "Metallic Mask (6144 × 6144, Linear)",
+      desc: "Separates forged gold visor, chest emblem, knee guards, and enameled steel plates from dielectric cloth, leather, and chainmail backing."
+    },
+    eyeglow: {
+      src: "textures_webp/tex_eyeglow.webp",
+      title: "Surgical Visor Eye-Glow Mask (2048 × 2048)",
+      desc: "Precision UV mask isolating only Azrael's comic eye slits inside the gold knight visor so HDR emissive bloom never bleeds onto the helmet."
+    }
+  };
+  const texImg = document.getElementById("texImg");
+  const texTitle = document.getElementById("texTitle");
+  const texDesc = document.getElementById("texDesc");
+  document.querySelectorAll("#texBtns button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#texBtns button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const d = texData[btn.dataset.tex];
+      texImg.src = d.src;
+      texTitle.textContent = d.title;
+      texDesc.textContent = d.desc;
+    });
+  });
+</script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts, no personal data --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dba0c46e66e04d5189a3280701e0d08f"}'></script>
+</body>
+</html>
