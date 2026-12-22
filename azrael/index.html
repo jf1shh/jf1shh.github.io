@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Azrael — Sword of Azrael | Unreal Engine 5.9 Character Showcase · Jared Fisher</title>
-<meta name="description" content="Real-time game-ready Azrael character showcase built in Unreal Engine 5.9 with 6K micro-detailed PBR armor, UE 5.9 Cloth cape, Niagara flaming sword, 8 animations, and live 3D web viewer.">
+<title>Azrael — Sword of Azrael (WIP) | Unreal Engine 5.9 Character Showcase · Jared Fisher</title>
+<meta name="description" content="Work-in-progress real-time Azrael character showcase built in Unreal Engine 5.9 with 6K micro-detailed PBR armor, UE 5.9 Cloth cape, Niagara flaming sword, 8 animations, and live 3D web viewer.">
 <link rel="canonical" href="https://jaredfisher.dev/azrael/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jaredfisher.dev/azrael/">
-<meta property="og:title" content="Azrael — Sword of Azrael | Unreal Engine 5.9 Character Showcase">
-<meta property="og:description" content="Real-time Unreal Engine 5.9 character showcase with 6K PBR armor, Niagara fire, 8 planted animations, 3-mood lighting switcher, and interactive 3D inspector.">
+<meta property="og:title" content="Azrael — Sword of Azrael (WIP) | Unreal Engine 5.9 Character Showcase">
+<meta property="og:description" content="Work-in-progress real-time Unreal Engine 5.9 character showcase with 6K PBR armor, Niagara fire, 8 planted animations, 3-mood lighting switcher, and interactive 3D inspector.">
 <meta property="og:image" content="https://jaredfisher.dev/azrael/stills_webp/01_breakdown_beauty.webp">
 <meta property="og:site_name" content="Jared Fisher">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Azrael — Sword of Azrael | Unreal Engine 5.9 Character Showcase">
-<meta name="twitter:description" content="Real-time Unreal Engine 5.9 character showcase with 6K PBR armor, Niagara fire, 8 animations, and live 3D web viewer.">
+<meta name="twitter:title" content="Azrael — Sword of Azrael (WIP) | Unreal Engine 5.9 Character Showcase">
+<meta name="twitter:description" content="Work-in-progress real-time Unreal Engine 5.9 character showcase with 6K PBR armor, Niagara fire, 8 animations, and live 3D web viewer.">
 <meta name="twitter:image" content="https://jaredfisher.dev/azrael/stills_webp/01_breakdown_beauty.webp">
 <meta name="theme-color" content="#0D0B14">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -124,14 +124,29 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    margin-top: 16px;
-    padding: 8px 14px;
-    border-radius: 999px;
-    background: rgba(245, 158, 11, 0.12);
-    border: 1px solid rgba(245, 158, 11, 0.42);
+    margin-top: 18px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.55);
     color: #FDE68A;
-    font-size: 0.85rem;
+    font-size: 0.92rem;
     font-weight: 500;
+  }
+  .wip-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    color: #FDE68A;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
   .wip-dot {
     width: 8px;
@@ -337,10 +352,13 @@
 <a class="skip" href="#main">Skip to showcase</a>
 
 <header class="topbar">
-  <a class="topbar-left" href="../">
-    <img src="../assets/mark-only.svg" alt="" width="28" height="26" aria-hidden="true">
-    <span>← Jared Fisher</span>
-  </a>
+  <div class="topbar-left">
+    <a class="topbar-left" href="../">
+      <img src="../assets/mark-only.svg" alt="" width="28" height="26" aria-hidden="true">
+      <span>← Jared Fisher</span>
+    </a>
+    <span class="wip-pill" role="status"><span class="wip-dot" aria-hidden="true"></span>WIP</span>
+  </div>
   <nav class="topbar-nav" aria-label="Showcase sections">
     <a href="#reveal">Reveal</a>
     <a href="#viewer-3d">3D Viewer</a>
@@ -356,11 +374,11 @@
 <main id="main" class="wrap">
   <header class="hero">
     <p class="eyebrow">// Real-time character art · Unreal Engine 5.9 · Work in Progress</p>
-    <h1>Azrael — <span class="grad">Sword of Azrael</span></h1>
+    <h1>Azrael — <span class="grad">Sword of Azrael</span> <span class="wip-pill" style="vertical-align: middle; font-size: 0.85rem; padding: 5px 12px;">Work in Progress</span></h1>
     <p class="sub">
       Game-ready real-time character built and rendered in Unreal Engine 5.9. Full-body blood-crimson and aged-gold armor with 4K–6K micro-detailed PBR maps, a clasp-mounted UE 5.9 Cloth velvet cape, an 89-bone Manny skeleton with 8 HEMA-cleared animations, volumetric god-rays, and a forged Damascus broadsword with multi-layer Niagara fire.
     </p>
-    <p class="wip-banner" role="status"><span class="wip-dot" aria-hidden="true"></span><strong>Work in Progress (WIP):</strong> Active lookdev, topology, UV optimization, and combat animation polish in progress.</p>
+    <p class="wip-banner" role="status"><span class="wip-dot" aria-hidden="true"></span><strong>Work in Progress (WIP):</strong> Active lookdev, cloth simulation, rigging, topology, and combat animation polish in progress.</p>
     <div class="specs" role="list">
       <div class="spec" role="listitem"><div class="k">Engine</div><div class="v">Unreal Engine 5.9</div></div>
       <div class="spec" role="listitem"><div class="k">Geometry</div><div class="v">45,819 quads</div></div>
@@ -385,7 +403,7 @@
   <section id="viewer-3d">
     <p class="sec-label">// 02 · Interactive WebGL</p>
     <h2>Live 3D Inspector</h2>
-    <p class="section-note">Drag to orbit Azrael live in 3D, scroll to zoom, snap to a studio camera preset, toggle real-time wireframe topology, or switch between Dramatic and Neutral Studio lighting (1.8 MB Draco + WebP compressed GLB).</p>
+    <p class="section-note">Drag to orbit Azrael live in 3D, scroll to zoom, snap to a studio camera preset, toggle real-time wireframe topology, or switch between Dramatic and Neutral Studio lighting (2.2 MB Draco + WebP compressed GLB).</p>
     <div class="btn-row" id="camBtns">
       <button class="active" type="button" data-orbit="18deg 82deg 2.65m" data-target="0m 1.02m 0m">Full Hero</button>
       <button type="button" data-orbit="12deg 78deg 0.95m" data-target="0m 1.62m 0m">Visor Close-Up</button>
@@ -444,7 +462,7 @@
   <section id="gameplay">
     <p class="sec-label">// 04 · Playable Blueprint</p>
     <h2>Playable Third-Person Gameplay (UE 5.9)</h2>
-    <p class="section-note">Azrael is wired as a playable third-person <code>Character</code> Blueprint (<code>BP_Azrael_Hero</code> + <code>GM_Azrael</code>) in <code>L_Azrael_Playable</code> with over-the-shoulder camera lag, 31-island anatomical 4K PBR armor, live flaming sword Niagara trails, and zero-clipping cape motion down a gothic obsidian colonnade.</p>
+    <p class="section-note">Azrael is wired as a playable third-person <code>Character</code> Blueprint (<code>BP_Azrael_Hero</code> + <code>GM_Azrael</code>) in <code>L_Azrael_Playable</code> with over-the-shoulder camera lag, 31-island anatomical 4K PBR armor, live flaming sword Niagara trails, and simulated wool cape motion down a gothic obsidian colonnade.</p>
     <div class="media-frame">
       <video loop muted playsinline controls poster="stills_webp/10_hero_playable_gameplay.webp">
         <source src="videos/Azrael_Playable_Gameplay.webm" type="video/webm">
