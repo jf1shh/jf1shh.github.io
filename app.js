@@ -181,6 +181,18 @@
   setMethod('plain');
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { setTimeout(() => setMethod('hybrid'), 350); o.disconnect(); } }, { threshold: .4 }).observe(bars);
 
+  /* ---------- print / save as PDF: day colors, full results, the sample answer ---------- */
+  let unprint = null;
+  addEventListener('beforeprint', () => {
+    if (unprint) return;
+    const root = document.documentElement, theme = root.dataset.theme, answer = ans.innerHTML, question = qt.textContent;
+    const method = $('.tg.active').dataset.m;
+    running++; root.dataset.theme = 'light'; setMethod('hybrid');
+    qt.textContent = SC[current].q; ans.innerHTML = SC[current].html;
+    unprint = () => { root.dataset.theme = theme; setMethod(method); qt.textContent = question; ans.innerHTML = answer; };
+  });
+  addEventListener('afterprint', () => { unprint?.(); unprint = null; });
+
   /* ---------- attack meter ---------- */
   const def = $('#def'), atk = $('.attack');
   def.addEventListener('input', () => {
@@ -268,6 +280,7 @@
     ['Unreal modding (urPackage)', 'Section', go('modding')],
     ['Story: from the mailroom to RAG', 'Section', go('story')],
     ['Play the JUMP CUT 20-second mini', 'Action', () => playMini(palBtn)],
+    ['Email Jared', 'Action', () => { location.href = 'mailto:xjaredfisher@gmail.com'; }],
     ['LinkedIn', 'Link', ext('https://www.linkedin.com/in/jaredfisher-ai/')],
     ['GitHub', 'Link', ext('https://github.com/jf1shh')],
     ['ClaimsRAG repository', 'Link', ext('https://github.com/jf1shh/claims-rag')],
