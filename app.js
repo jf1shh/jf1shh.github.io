@@ -280,7 +280,7 @@
     ['Unreal modding (urPackage)', 'Section', go('modding')],
     ['Story: from the mailroom to RAG', 'Section', go('story')],
     ['Play the JUMP CUT 20-second mini', 'Action', () => playMini(palBtn)],
-    ['Email Jared', 'Action', () => { location.href = 'mailto:xjaredfisher@gmail.com'; }],
+    ['Email Jared', 'Action', () => { location.href = 'mailto:jared@jaredfisher.dev'; }],
     ['LinkedIn', 'Link', ext('https://www.linkedin.com/in/jaredfisher-ai/')],
     ['GitHub', 'Link', ext('https://github.com/jf1shh')],
     ['ClaimsRAG repository', 'Link', ext('https://github.com/jf1shh/claims-rag')],
