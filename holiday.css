@@ -1,0 +1,319 @@
+/* Christmas 2026 — "Winter Aurora & Frost Terminal" for jaredfisher.dev
+   Self-contained and reversible: remove holiday.css + holiday.js links to revert. */
+:root {
+  --hol-violet: #7C3AED;
+  --hol-lav: #C4B5FD;
+  --hol-cyan: #0EA5E9;
+  --hol-emerald: #34D399;
+  --hol-gold: #FBBF24;
+  --hol-ruby: #FB7185;
+  --hol-wire: rgba(196, 181, 253, 0.3);
+  --hol-pill-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(14, 165, 233, 0.16));
+  --hol-pill-border: rgba(196, 181, 253, 0.38);
+  --hol-pill-fg: #EDE9FE;
+  --hol-toggle-bg: rgba(14, 165, 233, 0.1);
+  --hol-toggle-border: rgba(56, 189, 248, 0.45);
+  --hol-toggle-fg: #7DD3FC;
+}
+
+:root[data-theme="light"] {
+  --hol-wire: rgba(109, 40, 217, 0.28);
+  --hol-pill-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.11), rgba(14, 165, 233, 0.13));
+  --hol-pill-border: rgba(109, 40, 217, 0.3);
+  --hol-pill-fg: #4C1D95;
+  --hol-toggle-bg: rgba(14, 165, 233, 0.1);
+  --hol-toggle-border: rgba(3, 105, 161, 0.38);
+  --hol-toggle-fg: #0369A1;
+}
+
+/* Cleanly hide all holiday elements when toggled off */
+:root[data-holiday="off"] #holiday-snow,
+:root[data-holiday="off"] .holiday-aurora,
+:root[data-holiday="off"] .holiday-garland,
+:root[data-holiday="off"] .holiday-hat,
+:root[data-holiday="off"] .holiday-pill {
+  display: none !important;
+}
+
+/* Full-viewport snowfall canvas (below sticky nav z:20, non-interactive) */
+#holiday-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* Northern Lights / Winter Aurora shimmer ribbon at top of viewport */
+.holiday-aurora {
+  position: fixed;
+  top: -8vh;
+  left: -10vw;
+  right: -10vw;
+  height: 46vh;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.9;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.72) 52%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.72) 52%, transparent 100%);
+}
+
+.holiday-aurora::before,
+.holiday-aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.holiday-aurora::before {
+  background:
+    radial-gradient(ellipse 46% 52% at 22% 24%, rgba(52, 211, 153, 0.16), transparent 70%),
+    radial-gradient(ellipse 48% 54% at 52% 16%, rgba(14, 165, 233, 0.17), transparent 72%),
+    radial-gradient(ellipse 44% 50% at 82% 22%, rgba(124, 58, 237, 0.22), transparent 72%);
+  filter: blur(24px);
+  animation: holiday-aurora-drift 18s ease-in-out infinite alternate;
+}
+
+.holiday-aurora::after {
+  background:
+    linear-gradient(108deg,
+      transparent 12%,
+      rgba(52, 211, 153, 0.11) 28%,
+      rgba(14, 165, 233, 0.14) 48%,
+      rgba(196, 181, 253, 0.13) 68%,
+      rgba(251, 191, 36, 0.05) 82%,
+      transparent 94%);
+  filter: blur(34px);
+  transform: translate3d(-4%, 0, 0) skewY(-2.5deg);
+  animation: holiday-aurora-curtain 24s ease-in-out infinite alternate;
+}
+
+:root[data-theme="light"] .holiday-aurora {
+  opacity: 0.58;
+}
+
+:root[data-theme="light"] .holiday-aurora::before {
+  background:
+    radial-gradient(ellipse 46% 52% at 22% 24%, rgba(16, 185, 129, 0.14), transparent 70%),
+    radial-gradient(ellipse 48% 54% at 52% 16%, rgba(14, 165, 233, 0.16), transparent 72%),
+    radial-gradient(ellipse 44% 50% at 82% 22%, rgba(124, 58, 237, 0.14), transparent 72%);
+}
+
+@keyframes holiday-aurora-drift {
+  0% {
+    transform: translate3d(-3%, -1%, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(2%, 2%, 0) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(4%, -1%, 0) scale(0.98);
+    opacity: 0.88;
+  }
+}
+
+@keyframes holiday-aurora-curtain {
+  0% {
+    transform: translate3d(-5%, -2%, 0) skewY(-2.5deg);
+  }
+  100% {
+    transform: translate3d(5%, 2%, 0) skewY(1.5deg);
+  }
+}
+
+/* Twinkling fairy-light garland hanging softly under .nav */
+.holiday-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 1px);
+  height: 26px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.holiday-garland svg {
+  display: block;
+  width: 100%;
+  height: 26px;
+}
+
+.holiday-garland .hol-wire {
+  fill: none;
+  stroke: var(--hol-wire);
+  stroke-width: 1.4;
+}
+
+.holiday-garland .hol-cap {
+  fill: #4C1D95;
+}
+
+:root[data-theme="light"] .holiday-garland .hol-cap {
+  fill: #3730A3;
+}
+
+.holiday-garland .hol-bulb {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: holiday-twinkle 3.2s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.holiday-garland .hol-halo {
+  animation: holiday-halo 3.2s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+:root[data-theme="light"] .holiday-garland .hol-halo {
+  opacity: 0.25;
+}
+
+@keyframes holiday-twinkle {
+  0%, 100% {
+    opacity: 0.96;
+    filter: brightness(1.08);
+  }
+  45% {
+    opacity: 0.48;
+    filter: brightness(0.75);
+  }
+  70% {
+    opacity: 1;
+    filter: brightness(1.22);
+  }
+}
+
+@keyframes holiday-halo {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  45% {
+    opacity: 0.14;
+  }
+  70% {
+    opacity: 0.6;
+  }
+}
+
+/* Header snowflake toggle button (inherits .theme-btn sizing/shape) */
+#holiday-toggle {
+  transition: border-color 0.2s, color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+:root[data-holiday="on"] #holiday-toggle {
+  border-color: var(--hol-toggle-border);
+  background: var(--hol-toggle-bg);
+  color: var(--hol-toggle-fg);
+  box-shadow: 0 0 14px rgba(14, 165, 233, 0.18);
+}
+
+:root[data-holiday="on"] #holiday-toggle:hover {
+  border-color: var(--hol-cyan);
+  box-shadow: 0 0 18px rgba(14, 165, 233, 0.34);
+}
+
+:root[data-holiday="off"] #holiday-toggle svg {
+  opacity: 0.62;
+}
+
+/* Santa hat perched naturally on the hero headshot */
+.holiday-headshot-wrap {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+}
+
+.holiday-hat {
+  position: absolute;
+  top: -24%;
+  left: 20%;
+  width: 66%;
+  height: auto;
+  pointer-events: none;
+  transform: rotate(4deg);
+  transform-origin: 45% 78%;
+  filter: drop-shadow(0 3px 6px rgba(13, 11, 20, 0.42));
+  z-index: 2;
+}
+
+:root[data-theme="light"] .holiday-hat {
+  filter: drop-shadow(0 3px 5px rgba(13, 11, 20, 0.24));
+}
+
+/* Subtle inline holiday badge in hero eyebrow */
+:root[data-holiday="on"] .hero .eyebrow,
+:root[data-holiday="on"] .cs-hero .eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.holiday-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--hol-pill-border);
+  background: var(--hol-pill-bg);
+  color: var(--hol-pill-fg);
+  font: 600 0.7rem/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: default;
+  vertical-align: middle;
+  transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+button.holiday-pill {
+  cursor: pointer;
+}
+
+.holiday-pill svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+button.holiday-pill:hover {
+  border-color: var(--hol-cyan);
+  box-shadow: 0 0 14px rgba(14, 165, 233, 0.24);
+  transform: translateY(-1px);
+}
+
+button.holiday-pill:active {
+  transform: translateY(0);
+}
+
+/* Reduced motion: static aurora, static lit garland, no falling/burst animation */
+@media (prefers-reduced-motion: reduce) {
+  .holiday-aurora::before,
+  .holiday-aurora::after,
+  .holiday-garland .hol-bulb,
+  .holiday-garland .hol-halo {
+    animation: none !important;
+  }
+  .holiday-garland .hol-bulb {
+    opacity: 0.92;
+  }
+  .holiday-garland .hol-halo {
+    opacity: 0.36;
+  }
+  .holiday-pill,
+  button.holiday-pill {
+    cursor: default;
+  }
+  button.holiday-pill:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--hol-pill-border);
+  }
+}
