@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Azrael — Sword of Azrael (WIP) | Unreal Engine 5.9 Character Showcase · Jared Fisher</title>
-<meta name="description" content="Work-in-progress real-time Azrael character showcase built in Unreal Engine 5.9 with 4K Po2 ORM PBR armor, 4-tier LODs, Alembic wool cape, Niagara flaming sword, 8 animations, and live 3D web viewer.">
+<meta name="description" content="Work-in-progress real-time Azrael character showcase built in Unreal Engine 5.9 with a 517K-triangle hero body, five 4K PBR texture sets, ray-traced reflections, Niagara flaming sword, 8 animations, and a live 3D web viewer.">
 <link rel="canonical" href="https://jaredfisher.dev/azrael/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jaredfisher.dev/azrael/">
 <meta property="og:title" content="Azrael — Sword of Azrael (WIP) | Unreal Engine 5.9 Character Showcase">
-<meta property="og:description" content="Work-in-progress real-time Unreal Engine 5.9 character showcase with 4K ORM PBR armor, Niagara fire, pixel-locked render pass breakdown, 3-mood lighting switcher, and interactive 3D inspector.">
+<meta property="og:description" content="Work-in-progress real-time Unreal Engine 5.9 character showcase with five 4K PBR texture sets, ray-traced reflections, Niagara fire, a render pass breakdown, 3-mood lighting switcher, and interactive 3D inspector.">
 <meta property="og:image" content="https://jaredfisher.dev/azrael/stills_webp/01_breakdown_beauty.webp">
 <meta property="og:site_name" content="Jared Fisher">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Azrael — Sword of Azrael (WIP) | Unreal Engine 5.9 Character Showcase">
-<meta name="twitter:description" content="Work-in-progress real-time Unreal Engine 5.9 character showcase with 4K ORM PBR armor, pixel-locked render pass breakdown, Niagara fire, 8 animations, and live 3D web viewer.">
+<meta name="twitter:description" content="Work-in-progress real-time Unreal Engine 5.9 character showcase with five 4K PBR texture sets, a render pass breakdown, Niagara fire, 8 animations, and live 3D web viewer.">
 <meta name="twitter:image" content="https://jaredfisher.dev/azrael/stills_webp/01_breakdown_beauty.webp">
 <meta name="theme-color" content="#0D0B14">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -376,22 +376,22 @@
     <p class="eyebrow">// Real-time character art · Unreal Engine 5.9 · Work in Progress</p>
     <h1>Azrael — <span class="grad">Sword of Azrael</span> <span class="wip-pill" style="vertical-align: middle; font-size: 0.85rem; padding: 5px 12px;">Work in Progress</span></h1>
     <p class="sub">
-      Game-ready real-time character built and optimized in Unreal Engine 5.9. Full-body blood-crimson and aged-gold armor with 4K power-of-two ORM-packed PBR maps, 4-tier skeletal LODs, max 4 bone influences per vertex, a clasp-mounted heavy-wool gothic cape (baked Alembic sim), an 89-bone Manny skeleton with 8 animations, volumetric god-rays, and a 7,050-tri forged Damascus broadsword (3 LODs) with multi-layer Niagara fire.
+      Real-time hero character in Unreal Engine 5.9. Mirrored, symmetrical crimson and gold armor, rebuilt five-finger gloves, five 4K texture sets with sculpted surface detail baked in, a heavy gothic cape, and a forged broadsword wrapped in Niagara fire. Shown in a cathedral stage with a leaded-glass cross window, wet reflective floor, god-rays and hardware ray-traced Lumen reflections.
     </p>
     <p class="wip-banner" role="status"><span class="wip-dot" aria-hidden="true"></span><strong>Work in Progress (WIP):</strong> Active lookdev, cloth simulation, rigging, topology, and combat animation polish in progress.</p>
     <div class="specs" role="list">
       <div class="spec" role="listitem"><div class="k">Engine</div><div class="v">Unreal Engine 5.9</div></div>
-      <div class="spec" role="listitem"><div class="k">Geometry</div><div class="v">91.5K tris · 4 LODs</div></div>
-      <div class="spec" role="listitem"><div class="k">Textures</div><div class="v">4K Po2 · ORM Packed</div></div>
-      <div class="spec" role="listitem"><div class="k">Rig &amp; Anims</div><div class="v">89 bones · &le;4 infl.</div></div>
-      <div class="spec" role="listitem"><div class="k">Sword &amp; FX</div><div class="v">7.05K tris · 3 LODs</div></div>
+      <div class="spec" role="listitem"><div class="k">Geometry</div><div class="v">517K-tri hero body</div></div>
+      <div class="spec" role="listitem"><div class="k">Textures</div><div class="v">5 × 4K sets · ORM</div></div>
+      <div class="spec" role="listitem"><div class="k">Rig &amp; Anims</div><div class="v">89 bones · 8 anims</div></div>
+      <div class="spec" role="listitem"><div class="k">Sword &amp; FX</div><div class="v">7.05K tris · Niagara</div></div>
     </div>
   </header>
 
   <section id="reveal">
     <p class="sec-label">// 01 · Cinematic reveal</p>
     <h2>Real-Time Hero Reveal</h2>
-    <p class="section-note">Rendered out of UE 5.9 Movie Render Queue with a 4-softbox RectLight Rembrandt rig, volumetric fog, drifting ambient embers, and ACES filmic grading.</p>
+    <p class="section-note">Rendered out of UE 5.9 Movie Render Queue in the cathedral stage: ray-traced reflections, volumetric fog, drifting embers, and ACES filmic grading.</p>
     <div class="media-frame">
       <video autoplay loop muted playsinline controls poster="stills_webp/07_hero_closeup_visor.webp">
         <source src="videos/Azrael_Hero_Reveal.webm" type="video/webm">
@@ -403,7 +403,7 @@
   <section id="viewer-3d">
     <p class="sec-label">// 02 · Interactive WebGL</p>
     <h2>Live 3D Inspector</h2>
-    <p class="section-note">Drag to orbit Azrael live in 3D, scroll to zoom, snap to a studio camera preset, toggle real-time wireframe topology, or switch between Dramatic and Neutral Studio lighting (2.2 MB Draco + WebP compressed GLB).</p>
+    <p class="section-note">Drag to orbit Azrael live in 3D, scroll to zoom, snap to a studio camera preset, toggle real-time wireframe topology, or switch between Dramatic and Neutral Studio lighting (4.5 MB Draco + WebP compressed GLB, full 517K-triangle body with 1K web textures).</p>
     <div class="btn-row" id="camBtns">
       <button class="active" type="button" data-orbit="18deg 82deg 2.65m" data-target="0m 1.02m 0m">Full Hero</button>
       <button type="button" data-orbit="12deg 78deg 0.95m" data-target="0m 1.62m 0m">Visor Close-Up</button>
@@ -444,15 +444,15 @@
   <section id="lighting">
     <p class="sec-label">// 03 · LookDev lighting</p>
     <h2>Interactive 3-Mood Lighting Switcher</h2>
-    <p class="section-note">Exact same hero camera captured live in UE 5.9 across three lighting moods to verify material response under neutral studio, cold moonlight, and warm ember rigs.</p>
+    <p class="section-note">Exact same hero camera rendered in UE 5.9 across three lighting moods to check how the materials respond to neutral studio, cold moonlight, and warm cathedral light.</p>
     <div class="btn-row" id="moodBtns">
-      <button class="active" type="button" data-mood="studio">Obsidian Studio (Rembrandt)</button>
+      <button class="active" type="button" data-mood="studio">Neutral Studio</button>
       <button type="button" data-mood="moonlight">Gotham Moonlight (Cold vs. Fire)</button>
       <button type="button" data-mood="cathedral">Cathedral Hellfire (Amber God-Rays)</button>
     </div>
     <div class="media-frame">
       <div class="mood-stage">
-        <img class="active" data-mood="studio" src="stills_webp/mood_01_studio.webp" alt="Azrael under Obsidian Studio Rembrandt lighting">
+        <img class="active" data-mood="studio" src="stills_webp/mood_01_studio.webp" alt="Azrael under neutral studio lighting">
         <img data-mood="moonlight" src="stills_webp/mood_02_moonlight.webp" alt="Azrael under cold Gotham Moonlight lighting">
         <img data-mood="cathedral" src="stills_webp/mood_03_cathedral.webp" alt="Azrael under warm Cathedral Hellfire lighting">
       </div>
@@ -462,7 +462,7 @@
   <section id="gameplay">
     <p class="sec-label">// 04 · Playable Blueprint</p>
     <h2>Playable Third-Person Gameplay (UE 5.9)</h2>
-    <p class="section-note">Azrael is wired as a playable third-person <code>Character</code> Blueprint (<code>BP_Azrael_Hero</code> + <code>GM_Azrael</code>) in <code>L_Azrael_Playable</code> with over-the-shoulder camera lag, 31-island anatomical 4K PBR armor, live flaming sword Niagara trails, and simulated wool cape motion down a gothic obsidian colonnade.</p>
+    <p class="section-note">Azrael is wired as a playable third-person <code>Character</code> Blueprint (<code>BP_Azrael_Hero</code> + <code>GM_Azrael</code>) in <code>L_Azrael_Playable</code> with over-the-shoulder camera lag, five-set 4K PBR armor, live flaming sword Niagara trails, and a baked cloth cape down a gothic obsidian colonnade.</p>
     <div class="media-frame">
       <video loop muted playsinline controls poster="stills_webp/10_hero_playable_gameplay.webp">
         <source src="videos/Azrael_Playable_Gameplay.webm" type="video/webm">
@@ -474,7 +474,7 @@
   <section id="reels">
     <p class="sec-label">// 05 · Turntable &amp; motion</p>
     <h2>360&deg; Turntable &amp; 8-Animation Action Reel</h2>
-    <p class="section-note">Full 360&deg; studio orbit alongside all 8 retargeted UE5 Manny animations (Idle, Combat Warmup, Fighting Stance, Walk, Power Walk, Sprint, Counter Attack, and Rooftop Drop Landing) with ground-planted boots.</p>
+    <p class="section-note">Full 360&deg; turntable alongside all 8 retargeted UE5 Manny animations (Idle, Combat Warmup, Fighting Stance, Walk, Power Walk, Sprint, Counter Attack, and Rooftop Drop Landing).</p>
     <div class="two-col">
       <div class="media-frame">
         <video autoplay loop muted playsinline controls poster="stills_webp/01_breakdown_beauty.webp">
@@ -523,18 +523,18 @@
       <button type="button" data-tex="normal">Normal</button>
       <button type="button" data-tex="roughness">Roughness</button>
       <button type="button" data-tex="metallic">Metallic</button>
-      <button type="button" data-tex="eyeglow">Visor Eye-Glow Mask</button>
+      <button type="button" data-tex="eyeglow">Emissive Mask</button>
     </div>
     <div class="media-frame">
       <div class="tex-grid">
-        <img id="texImg" src="textures_webp/tex_albedo.webp" alt="Azrael 4K PBR texture map">
+        <img id="texImg" src="textures_webp/tex_albedo.webp" alt="Azrael PBR texture sheets: head, torso, arms, legs and hands">
         <div class="tex-meta">
-          <h3 id="texTitle">Base Color / Albedo (4096 &times; 4096 Po2)</h3>
-          <p id="texDesc">Delighted blood-crimson enameled armor plates, aged antique gold visor and Cross of St. Dumas, dark chainmail undersuit, and leather straps.</p>
+          <h3 id="texTitle">Base Color (5 sets, 4096 &times; 4096 each)</h3>
+          <p id="texDesc">Crimson enameled armor, aged gold visor and Cross of St. Dumas, dark undersuit and leather straps. Sheet order: head, torso, arms, legs, hands.</p>
           <ul>
-            <li>Unified 4K power-of-two character sheet with full mipmaps &amp; Character LOD streaming</li>
-            <li>Channel-packed ORM (R=Ambient Occlusion, G=Roughness, B=Metallic) combines three mask channels into one linear texture sample</li>
-            <li>Blended in UE 5.9 with 22&times; tiled seamless hammered-metal micro-normals</li>
+            <li>Five 4K sets (head, torso, arms, legs, hands) so close-ups stay sharp</li>
+            <li>Channel-packed ORM (R=Ambient Occlusion, G=Roughness, B=Metallic) uses one texture for three masks</li>
+            <li>Surface detail sculpted with displacement, then baked into the maps</li>
           </ul>
         </div>
       </div>
@@ -547,7 +547,7 @@
     <div class="gallery">
       <figure>
         <img src="stills_webp/07_hero_closeup_visor.webp" alt="Visor and 4K ORM armor detail closeup" loading="lazy">
-        <figcaption>Visor close-up: surgical emissive eye mask, hammered metal micro-pores, and antique gold speculars.</figcaption>
+        <figcaption>Visor close-up: glowing eye slits, surface detail and antique gold highlights.</figcaption>
       </figure>
       <figure>
         <img src="stills_webp/08_hero_closeup_sword.webp" alt="Flaming Sword of Azrael closeup" loading="lazy">
@@ -555,15 +555,15 @@
       </figure>
       <figure>
         <img src="stills_webp/06_hero_back_cape.webp" alt="Gothic cape and back silhouette" loading="lazy">
-        <figcaption>Gothic cape: UE 5.9 MSM_CLOTH velvet sheen, heavy wool weave normal, and UV-pinned wind billow.</figcaption>
+        <figcaption>Gothic cape: UE 5.9 cloth shading with a deep velvet sheen.</figcaption>
       </figure>
       <figure>
         <img src="stills_webp/09_hero_action_strike.webp" alt="Azrael overhead blazing sword strike" loading="lazy">
-        <figcaption>In-motion combat pose: blazing overhead strike with planted boots and rising embers.</figcaption>
+        <figcaption>In-motion combat pose: a blazing strike with rising embers.</figcaption>
       </figure>
       <figure>
         <img src="Azrael_Portfolio_Sheet.webp" alt="Four-up portfolio summary sheet" loading="lazy">
-        <figcaption>Four-up breakdown sheet: Beauty, Visor Micro-PBR Detail, Detail Lighting, and Wireframe.</figcaption>
+        <figcaption>Four-up breakdown sheet: Beauty, Visor Detail, Detail Lighting, and Wireframe.</figcaption>
       </figure>
     </div>
   </section>
@@ -698,38 +698,38 @@
   const texData = {
     albedo: {
       src: "textures_webp/tex_albedo.webp",
-      title: "Base Color / Albedo (4096 × 4096 Po2)",
-      desc: "Delighted blood-crimson enameled armor plates, aged antique gold visor and Cross of St. Dumas, dark chainmail undersuit, and leather straps — baked onto anatomical body-region UV islands with 2.6× hero texel priority on the visor."
+      title: "Base Color (5 sets, 4096 × 4096 each)",
+      desc: "Crimson enameled armor, aged gold visor and Cross of St. Dumas, dark undersuit and leather straps. Sheet order: head, torso, arms, legs, hands."
     },
     orm: {
       src: "textures_webp/tex_orm.webp",
-      title: "Channel-Packed ORM Map (4096 × 4096, Linear TC_Masks)",
-      desc: "AAA studio channel packing combining Cycles-baked Ambient Occlusion (R), calibrated Roughness (G), and Metallic mask (B) into a single linear texture — cutting VRAM and material texture samplers while grounding armor crevices."
+      title: "Channel-Packed ORM (4096 × 4096 per set)",
+      desc: "Ambient occlusion (red), roughness (green) and metallic (blue) baked in Cycles and packed into one linear texture."
     },
     uv: {
       src: "textures_webp/tex_uv_layout.webp",
-      title: "Game-Ready Anatomical UV Layout (Body-Region Islands)",
-      desc: "Segmented by UE5 skeleton regions with hidden inner-limb and back-of-hood seams, 0 stretched triangles, and 2.6× hero texel-density priority on the front helmet visor and chest."
+      title: "UV Layout (5 texture sets)",
+      desc: "One square per set: head, torso, arms, legs, hands. Splitting the body this way gives each part far more pixels than a single sheet."
     },
     normal: {
       src: "textures_webp/tex_normal.webp",
-      title: "Tangent-Space Normal Map (4096 × 4096, BC5)",
-      desc: "High-frequency armor bevels, hood cloth folds, chainmail weave, and stitched leather seams — blended in UE 5.9 with 22× tiled seamless hammered-metal micro-normals."
+      title: "Tangent-Space Normal (4096 × 4096 per set)",
+      desc: "Armor bevels, cloth folds, weave and stitched leather, baked from the displaced detail mesh."
     },
     roughness: {
       src: "textures_webp/tex_roughness.webp",
-      title: "Roughness Channel (ORM Green · 4096 × 4096, Linear)",
-      desc: "Calibrated for sharp metallic highlights on gold gauntlets and visor (0.15–0.38) contrasted against matte monastic hood cloth and leather (0.72–0.88)."
+      title: "Roughness (ORM green, linear)",
+      desc: "Sharp highlights on the gold, softer response on painted armor, matte cloth and leather."
     },
     metallic: {
       src: "textures_webp/tex_metallic.webp",
-      title: "Metallic Channel (ORM Blue · 4096 × 4096, Linear)",
-      desc: "Separates forged gold visor, chest emblem, knee guards, and enameled steel plates from dielectric cloth, leather, and chainmail backing."
+      title: "Metallic (ORM blue, linear)",
+      desc: "Separates gold trim, emblem and metal parts from cloth and leather."
     },
     eyeglow: {
       src: "textures_webp/tex_eyeglow.webp",
-      title: "Surgical Visor Eye-Glow Mask (1024 × 1024, Linear)",
-      desc: "Precision UV mask with Power(2.4) edge tightening isolating only Azrael's comic eye slits inside the gold knight visor so HDR emissive bloom never bleeds onto the helmet."
+      title: "Emissive Mask (per set)",
+      desc: "Only the visor eye slits glow, so the bloom never spills onto the helmet."
     }
   };
   const texImg = document.getElementById("texImg");
